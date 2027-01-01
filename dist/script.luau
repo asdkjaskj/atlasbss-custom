@@ -5087,19 +5087,19 @@ const ab = "https://www.roblox.com/Thumbs/Asset.ashx?width=420&height=420&assetI
 const ac = "rbxassetid://10734950309"
 const ad = "rbxassetid://10709812485"
 
-local ae = Color3.fromRGB(79, 134, 247)
+local ae = Color3.fromRGB(99, 102, 241)
 const af = ae
 
-const ag = Color3.fromRGB(14, 16, 22)
-const ah = Color3.fromRGB(18, 21, 29)
-const ai = Color3.fromRGB(20, 23, 32)
-const aj = Color3.fromRGB(23, 27, 37)
-const ak = Color3.fromRGB(28, 32, 44)
-const al = Color3.fromRGB(36, 41, 56)
-const am = Color3.fromRGB(48, 55, 74)
-const an = Color3.fromRGB(60, 70, 96)
-const ao = Color3.fromRGB(235, 240, 252)
-const ap = Color3.fromRGB(185, 195, 215)
+const ag = Color3.fromRGB(11, 14, 20)
+const ah = Color3.fromRGB(15, 19, 28)
+const ai = Color3.fromRGB(16, 20, 30)
+const aj = Color3.fromRGB(20, 25, 38)
+const ak = Color3.fromRGB(23, 29, 43)
+const al = Color3.fromRGB(30, 37, 56)
+const am = Color3.fromRGB(43, 53, 79)
+const an = Color3.fromRGB(64, 78, 112)
+const ao = Color3.fromRGB(240, 244, 255)
+const ap = Color3.fromRGB(165, 178, 205)
 
 const function aq(ar, as)
 	const at = Instance.new"UICorner"
@@ -5147,21 +5147,39 @@ const av
 
 = setmetatable({}, { __mode = "k" })
 
-const function aw(ax)
-	ax.BackgroundColor3 = ae
-	av[ax] = true
+const aw
 
-ax.Destroying:Once(function()
-		av[ax] = nil
+= setmetatable({}, { __mode = "k" })
+
+const function ax(ay)
+	ay.BackgroundColor3 = ae
+	av[ay] = true
+
+ay.Destroying:Once(function()
+		av[ay] = nil
 	end)
 end
 
-const function ax(ay)
-	if ay ~= ae then
-		ae = ay
+const function ay(az, aA)
+	aw[az] = aA
 
-for az in av do
-			az.BackgroundColor3 = ay
+az.Destroying:Once(function()
+		aw[az] = nil
+	end)
+end
+
+const function az(aA)
+	if aA ~= ae then
+		ae = aA
+
+for aB in av do
+			aB.BackgroundColor3 = aA
+		end
+
+for aB, aC in aw do
+			if aC then
+				aC(aA)
+			end
 		end
 	end
 end
@@ -5187,8 +5205,9 @@ MainColor = function()
 		return ae
 	end,
 
-SetMainColor = ax,
-	BindMainColor = aw,
+SetMainColor = az,
+	BindMainColor = ax,
+	OnMainColorChanged = ay,
 
 AddCorner = aq,
 	AddStroke = ar,
@@ -5200,7 +5219,7 @@ Tween08 = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 	Tween10 = TweenInfo.new(0.10, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 	Tween12 = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 	Tween16 = TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-	LayoutTween = TweenInfo.new(0.08, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+	LayoutTween = TweenInfo.new(0.09, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
 }
 end a.Z=function()local ab=a.cache.Z if not ab then ab={c=aa()}a.cache.Z=ab end return ab.c end end do local function aa()
 const ab
@@ -39972,251 +39991,316 @@ const ae = ad.Context
 
 const af = a.a()
 const ag = af.RunService
-const ah = af.LocalPlayer
-const ai = af.WaitWhile
+const ah = af.TweenService
+const ai = af.LocalPlayer
+const aj = af.WaitWhile
 
-const aj = a.d()
-const ak = a.ad()
+const ak = a.h().State
 
-const al = a.ax().Pathfind
-const am = a.E()
-const an = am.Stopped
+const al = a.d()
+const am = a.ad()
 
-const ao = a.y()
-const ap = ao.DoDialog
-const aq = ao.Dialog
+const an = a.ax().Pathfind
+const ao = a.E()
+const ap = ao.Stopped
 
-const ar = 500
-const as = Vector3.new(-2, 0, 8)
+const aq = a.y()
+const ar = aq.DoDialog
+const as = aq.Dialog
 
-const at = RaycastParams.new()
-at.FilterDescendantsInstances = { workspace.Cave }
-at.FilterType = Enum.RaycastFilterType.Include
+const at = 500
+const au = Vector3.new(-2, 0, 8)
 
-local au
-local av
+const av = RaycastParams.new()
+av.FilterDescendantsInstances = { workspace.Cave }
+av.FilterType = Enum.RaycastFilterType.Include
 
-const function aw(ax, ay, az, aA)
-if ay == "Glue Dispenser" or ay == "Gummy Mask" or ay == "Gummyballer" then
-		return av(ax)
-	end
+local aw
+local ax
 
-if not aA and (ad.Root.Position - ax).Magnitude > 9 and not au() then
+const function ay(az, aA, aB)
+const aC = ad.Root
+	const aD = ad.Humanoid
+	if not aC or not aD or ap(aD) then
 		return false
 	end
 
-const aB = ad.Root
-	if (aB.Position - ax).Magnitude > 9 then
-		if not al(ax, ay, az) then
+const aE = (aC.Position - az).Magnitude
+	if aE <= 3 then
+		return true
+	end
+
+const aF = math.clamp(aE / math.max(aA, 25), 0.04, 15)
+	const aG = ah:Create(
+		aC,
+		TweenInfo.new(aF, Enum.EasingStyle.Linear),
+		{ CFrame = CFrame.new(az) }
+	)
+
+local aH = false
+	aG.Completed:Once(function()
+		aH = true
+	end)
+	aG:Play()
+
+while not aH do
+		if ap(aD) or (aB and aB()) then
+			aG:Cancel()
+			aC.AssemblyLinearVelocity = Vector3.zero
+			aC.AssemblyAngularVelocity = Vector3.zero
+			return false
+		end
+		aC.AssemblyLinearVelocity = Vector3.zero
+		aC.AssemblyAngularVelocity = Vector3.zero
+		ag.Heartbeat:Wait()
+	end
+
+aC.AssemblyLinearVelocity = Vector3.zero
+	aC.AssemblyAngularVelocity = Vector3.zero
+	return true
+end
+
+const function az(aA, aB, aC, aD)
+if aB == "Glue Dispenser" or aB == "Gummy Mask" or aB == "Gummyballer" then
+		return ax(aA)
+	end
+
+if not aD and (ad.Root.Position - aA).Magnitude > 9 and not aw() then
+		return false
+	end
+
+const aE = ad.Root
+	if (aE.Position - aA).Magnitude > 9 then
+		if ak.movement_mode == "Tween" then
+			const aF = ak.tween_speed or 80
+			return ay(aA + Vector3.new(0, 3, 0), aF, function()
+				return ae.Cancelled == true
+			end)
+		end
+
+if not an(aA, aB, aC) then
 			return false
 		end
 
-ai(function()
-			return aB.AssemblyLinearVelocity.Magnitude > 4
+aj(function()
+			return aE.AssemblyLinearVelocity.Magnitude > 4
 		end, 0.35)
 
-if (aB.Position - ax).Magnitude > 9 then
+if (aE.Position - aA).Magnitude > 9 then
 			return false
 		end
 	end
 	return true
 end
 
-av = function(ax)
-const ay = ad.Character
-	const az = ad.Humanoid
-	const aA = ad.Root
+ax = function(aA)
+const aB = ad.Character
+	const aC = ad.Humanoid
+	const aD = ad.Root
 
-if (aA.Position - ax).Magnitude > ar then
-		const aB = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
-const aC = if aB then aB:FindFirstChild"Platform"else nil
+if (aD.Position - aA).Magnitude > at then
+		const aE = workspace.Toys:FindFirstChild"Gummy Bee Claimer"
+const aF = if aE then aE:FindFirstChild"Platform"else nil
 
 if
-			not aC
-			or not aC:IsA"BasePart"
-or not aw(aC.Position + as, "Gummy Bee Claimer", nil, true)
+			not aF
+			or not aF:IsA"BasePart"
+or not az(aF.Position + au, "Gummy Bee Claimer", nil, true)
 		then
 			return false
 		end
 
-const aD = workspace:GetServerTimeNow()
-		const aE = aj.Cache().PlayerActiveTimes.Gumdrops
-		local aF = if type(aE) == "number" then math.clamp(2 - (aD - aE), 0, 2) else 0
+const aG = workspace:GetServerTimeNow()
+		const aH = al.Cache().PlayerActiveTimes.Gumdrops
+		local aI = if type(aH) == "number" then math.clamp(2 - (aG - aH), 0, 2) else 0
 
-while aF > 0 and not an(az) do
-			aF -= ag.Heartbeat:Wait()
+while aI > 0 and not ap(aC) do
+			aI -= ag.Heartbeat:Wait()
 		end
 
-if not am.WaitUntilLanded(ay, az) then
+if not ao.WaitUntilLanded(aB, aC) then
 			return false
 		end
 
-am.Jump()
-		const aG = os.clock() + 4
+ao.Jump()
+		const aJ = os.clock() + 4
 
-while not ac.GummyBee and os.clock() < aG and ag.Heartbeat:Wait() do
-			if an(az) then
+while not ac.GummyBee and os.clock() < aJ and ag.Heartbeat:Wait() do
+			if ap(aC) then
 				return false
 			end
 		end
 
-aj.Event.PlayerActivesCommand{
+al.Event.PlayerActivesCommand{
 			Name = "Gumdrops",
 		}
 
 if
-			not ai(function()
-				return not an(az) and (aA.Position - ax).Magnitude > ar
-			end, 4) or an(az)
+			not aj(function()
+				return not ap(aC) and (aD.Position - aA).Magnitude > at
+			end, 4) or ap(aC)
 		then
 			return false
 		end
 
-if not am.WaitUntilLanded(ay, az) then
+if not ao.WaitUntilLanded(aB, aC) then
 			return false
 		end
 	end
 
-return am.WalkTo(az, aA, ax, 8, true)
+return ao.WalkTo(aC, aD, aA, 8, true)
 end
 
-au = function()
-if (ad.Root.Position - ak.GummyBearShop).Magnitude >= ar then
+aw = function()
+if (ad.Root.Position - am.GummyBearShop).Magnitude >= at then
 		return true
 	end
 
-if table.find(aj.Cache().Accessories, "Gummy Mask") then
-		const ax = workspace.NPCs["Gummy Bear"]
-		if not aw(ax.Platform.Position, "Gummy Bear", nil, true) then
+if table.find(al.Cache().Accessories, "Gummy Mask") then
+		const aA = workspace.NPCs["Gummy Bear"]
+		if not az(aA.Platform.Position, "Gummy Bear", nil, true) then
 			return false
 		end
 
-aj.Button("NPCs", nil, ah, ax)
-		const ay = ai(function() return not aq.Visible end, 4)
+al.Button("NPCs", nil, ai, aA)
+		const aB = aj(function() return not as.Visible end, 4)
 
-if not ay then
+if not aB then
 			return false
 		end
 
-const az = ad.Root
-		const aA = ap()
+const aC = ad.Root
+		const aD = ar()
 
-if not aA then
+if not aD then
 			return false
 		end
 
 if
-			not ai(function()
-				return (az.Position - ax.Platform.Position).Magnitude < ar
+			not aj(function()
+				return (aC.Position - aA.Platform.Position).Magnitude < at
 			end, 4)
 		then
 			return false
 		end
 	else
 		ad.Humanoid.Health = 0
-		ah.CharacterAdded:Wait()
+		ai.CharacterAdded:Wait()
 		task.wait(1)
 	end
 
 return not ae.Cancelled
 end
 
-const ax = {
+const aA = {
 	"Cloud Boost",
 	"Cloud Boost+",
 }
 
-const function ay(
-	az,
-	aA,
-	aB,
+const function aB(
 	aC,
 	aD,
 	aE,
 	aF,
-	aG
+	aG,
+	aH,
+	aI,
+	aJ
 )
-const aH = ad.Root
-	const aI = ad.Humanoid
+const aK = ad.Root
+	const aL = ad.Humanoid
 
-const aJ = aA * aA
-	const aK = os.clock()
+const aM = aD * aD
+	const aN = os.clock()
 
-local aL, aM = aH.Position
-local aN = 0
-	local aO = 0
+local aO, b = aK.Position
+local c = 0
+	local d = 0
 
 while true do
-		if ae.Cancelled or ae.Cancelled2 or aB and aC and not aB[aC] then
+		if ae.Cancelled or ae.Cancelled2 or aE and aF and not aE[aF] then
 			return false
 		end
 
-if os.clock() - aK > 6 then
+if os.clock() - aN > 6 then
 			return false
 		end
 
-const b = aH.Position
-		const c = if aF then az.Position else az
+const e = aK.Position
+		const f = if aI then aC.Position else aC
 
-const d = c.X - b.X
-		const e = c.Z - b.Z
-		const f = d * d + e * e
+const g = f.X - e.X
+		const h = f.Z - e.Z
+		const i = g * g + h * h
 
-if f < aJ then
-			if aG then
-				const g = workspace:GetServerTimeNow()
-				for h, i in ax do
-					const j = aj.GetBuffInfo(i)
-					if j and g - j < 1 then
-						aG = nil
+if i < aM then
+			if aJ then
+				const j = workspace:GetServerTimeNow()
+				for k, l in aA do
+					const m = al.GetBuffInfo(l)
+					if m and j - m < 1 then
+						aJ = nil
 						break
 					end
 				end
 
-if not (aM and f > 9) then
-					aM = nil
+if not (b and i > 9) then
+					b = nil
 					ag.Heartbeat:Wait()
 					continue
 				end
 			else
-				if aE and aC then
-					ac.PreciseCollected[aC] = true
-				elseif aD and aB and aC then
-					aB[aC] = nil
+				if aH and aF then
+					ac.PreciseCollected[aF] = true
+				elseif aG and aE and aF then
+					aE[aF] = nil
 				end
 
 return true
 			end
 		end
 
-aM = true
-		aI:Move(Vector3.new(d, 0, e).Unit, false)
-		const g = ag.PreRender:Wait()
+b = true
+		const j = if ak.movement_mode == "Tween" and not aJ then ag.Heartbeat:Wait() else ag.PreRender:Wait()
 
-aN += g
-		if aN >= 0.22 then
-			const h = (aH.Position - aL).Magnitude
-			aL = aH.Position
-			aN = 0
+if ak.movement_mode == "Tween" and not aJ then
+			const k = math.sqrt(i)
+			const l = math.max(ak.tween_speed or 80, 45)
+			const m = math.min(k, l * j)
+			if k > 0.01 then
+				const n = e.X + (g / k) * m
+				const o = e.Z + (h / k) * m
+				aK.CFrame = CFrame.new(n, e.Y, o) * aK.CFrame.Rotation
+				aK.AssemblyLinearVelocity = Vector3.zero
+			end
+		else
+			aL:Move(Vector3.new(g, 0, h).Unit, false)
+		end
 
-if h < 0.6 then
-				aO += 1
-				if aO == 1 then
-					am.Jump()
+c += j
+		if c >= 0.22 then
+			const k = (aK.Position - aO).Magnitude
+			aO = aK.Position
+			c = 0
+
+if k < 0.6 then
+				d += 1
+				if d == 1 then
+					ao.Jump()
 				else
 					return false
 				end
 			else
-				aO = 0
+				d = 0
 			end
 		end
 	end
 end
 
 return {
-	Move = aw,
-	GummyLeave = au,
-	FarmParticle = ay,
+	Move = az,
+	GummyLeave = aw,
+	FarmParticle = aB,
 }
 end a.ay=function()local ab=a.cache.ay if not ab then ab={c=aa()}a.cache.ay=ab end return ab.c end end do local function aa()a.b()
 
@@ -43982,33 +44066,43 @@ ai.Name = "Bar"
 	ai.Active = true
 	ai.BorderSizePixel = 0
 	ai.ClipsDescendants = true
-	const aj = ac(ai, 8)
+	const aj = ac(ai, 10)
 	aj.BottomLeftRadius = UDim.new(0, 0)
 	aj.BottomRightRadius = UDim.new(0, 0)
-	ai.Size = UDim2.new(1, 0, 0, 25)
+	ai.Size = UDim2.new(1, 0, 0, 32)
 
 const ak = Instance.new"UIGradient"
-ak.Rotation = 90
-	ak.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(215, 224, 240))
+ak.Rotation = 15
+	ak.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(186, 192, 255))
 	ak.Parent = ai
 
-const al = Instance.new"TextLabel"
-al.BackgroundTransparency = 1
-	al.Font = Enum.Font.GothamBold
-	al.TextColor3 = Color3.fromRGB(245, 248, 255)
-	al.TextSize = 14
-	al.TextXAlignment = Enum.TextXAlignment.Left
-	al.Position = UDim2.fromOffset(10, -1.5)
-	al.Size = UDim2.new(1, -45, 1, 0)
+const al = Instance.new"Frame"
+al.Name = "Divider"
+	al.BackgroundColor3 = Color3.new(1, 1, 1)
+	al.BackgroundTransparency = 0.84
+	al.BorderSizePixel = 0
+	al.Position = UDim2.new(0, 0, 1, -1)
+	al.Size = UDim2.new(1, 0, 0, 1)
 	al.Parent = ai
 
-const am = Instance.new"ImageButton"
+const am = Instance.new"TextLabel"
 am.BackgroundTransparency = 1
-	am.Image = ab.Indicator
-	am.Rotation = 90
-	am.Position = UDim2.new(1, -25, 0, 2.5)
-	am.Size = UDim2.fromOffset(20, 20)
+	am.Font = Enum.Font.GothamBold
+	am.TextColor3 = Color3.fromRGB(248, 250, 255)
+	am.TextSize = 14
+	am.TextTruncate = Enum.TextTruncate.AtEnd
+	am.TextXAlignment = Enum.TextXAlignment.Left
+	am.Position = UDim2.fromOffset(14, 0)
+	am.Size = UDim2.new(1, -195, 1, 0)
 	am.Parent = ai
+
+const an = Instance.new"ImageButton"
+an.BackgroundTransparency = 1
+	an.Image = ab.Indicator
+	an.Rotation = 90
+	an.Position = UDim2.new(1, -28, 0.5, -10)
+	an.Size = UDim2.fromOffset(20, 20)
+	an.Parent = ai
 
 ag = ai
 	return ai:Clone()
@@ -44082,8 +44176,8 @@ ae:Create(ap, ab.Tween12, {
 			Rotation = if an then 180 else 90,
 		}):Play()
 
-ao.BottomLeftRadius = UDim.new(0, if an then 4 else 0)
-		ao.BottomRightRadius = UDim.new(0, if an then 4 else 0)
+ao.BottomLeftRadius = UDim.new(0, if an then 10 else 0)
+		ao.BottomRightRadius = UDim.new(0, if an then 10 else 0)
 		ak(an)
 	end
 
@@ -44123,7 +44217,7 @@ return function(
 	local am = false
 
 const function an()
-return UDim2.fromOffset(al.X, if am then 25 else al.Y)
+return UDim2.fromOffset(al.X, if am then 32 else al.Y)
 	end
 
 const ao = if ak then ak.OnSizeChanged else nil
@@ -44135,6 +44229,19 @@ ap.AnchorPoint = Vector2.new(1, 1)
 	ap.Position = UDim2.fromScale(1, 1)
 	ap.Size = UDim2.fromOffset(20, 20)
 	ap.Parent = af
+
+for aq = 1, 2 do
+		const ar = Instance.new"Frame"
+ar.AnchorPoint = Vector2.new(0.5, 0.5)
+		ar.BackgroundColor3 = ad.TextMuted
+		ar.BackgroundTransparency = 0.62
+		ar.BorderSizePixel = 0
+		ar.Rotation = -45
+ar.Position = UDim2.fromOffset(if aq == 1 then 12 else 15, if aq == 1 then 12 else 15)
+		ar.Size = UDim2.fromOffset(if aq == 1 then 9 else 5, 1.5)
+		ad.AddCorner(ar, 1)
+		ar.Parent = ap
+	end
 
 const aq, ar = ac(af, ag, function(aq)
 		am = aq
@@ -44186,30 +44293,45 @@ SetSize = as,
 	}
 end
 end a.aI=function()local ab=a.cache.aI if not ab then ab={c=aa()}a.cache.aI=ab end return ab.c end end do local function aa()
-const ab = a.Z()
-local ac
+const ab = a.a()
+.TweenService
+const ac = a.Z()
+local ad
+return function(ae, af, ag)
+	if not ad then
+		const ah = Instance.new"TextButton"
+ad = ah
 
-return function(ad, ae, af)
-	if not ac then
-		const ag = Instance.new"TextButton"
-ac = ag
-
-ag.AutoButtonColor = true
-		ag.BackgroundColor3 = ab.ObjectColor
-		ag.BackgroundTransparency = 0.35
-		ag.BorderSizePixel = 0
-		ag.Font = Enum.Font.GothamBold
-		ag.TextColor3 = Color3.new(1, 1, 1)
-		ag.TextSize = 12
-		ag.Size = UDim2.new(0, 60, 0.8, 0)
-		ab.AddCorner(ag, 4)
+ah.AutoButtonColor = false
+		ah.BackgroundColor3 = Color3.fromRGB(11, 14, 22)
+		ah.BackgroundTransparency = 0.42
+		ah.BorderSizePixel = 0
+		ah.Font = Enum.Font.GothamBold
+		ah.TextColor3 = ac.TextPrimary
+		ah.TextSize = 11.5
+		ah.Size = UDim2.fromOffset(62, 22)
+		ac.AddCorner(ah, 6)
+		ac.AddStroke(ah, Color3.new(1, 1, 1), 1, 0.78)
 	end
 
-const ag = ac:Clone()
-	ag.Text = ae
-	ag.Position = af
-	ag.Parent = ad
-	return ag
+const ah = ad:Clone()
+	ah.Text = af
+	ah.Position = ag
+
+ah.MouseEnter:Connect(function()
+		ab:Create(ah, ac.Tween12, {
+			BackgroundTransparency = 0.2,
+		}):Play()
+	end)
+
+ah.MouseLeave:Connect(function()
+		ab:Create(ah, ac.Tween12, {
+			BackgroundTransparency = 0.42,
+		}):Play()
+	end)
+
+ah.Parent = ae
+	return ah
 end
 end a.aJ=function()local ab=a.cache.aJ if not ab then ab={c=aa()}a.cache.aJ=ab end return ab.c end end do local function aa()
 const ab = a.a()
@@ -44234,35 +44356,40 @@ am.Name = "Modal"
 		am.BackgroundColor3 = ad.ModalBackgroundColor
 		am.BorderSizePixel = 0
 		am.ClipsDescendants = true
-		ae(am, 4)
+		ae(am, 10)
+		ad.AddStroke(am, ad.StrokeColor, 1.2, 0.25)
 
 const an = Instance.new"ScrollingFrame"
 an.AutomaticCanvasSize = Enum.AutomaticSize.Y
 		an.BackgroundTransparency = 1
 		an.BorderSizePixel = 0
 		an.CanvasSize = UDim2.new()
-		an.ScrollBarThickness = 6
+		an.ScrollBarThickness = 4
+		an.ScrollBarImageColor3 = ad.StrokeColor
+		an.ScrollBarImageTransparency = 0.45
 		an.ScrollingDirection = Enum.ScrollingDirection.Y
 		an.Size = UDim2.fromScale(1, 1)
 
-const ao = ag(an, 4)
+const ao = ag(an, 6)
 		ao.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
-af(an, { Left = 10, Right = 10, Top = 35, Bottom = 10 })
+af(an, { Left = 12, Right = 12, Top = 40, Bottom = 12 })
 		an.Parent = am
 
 const ap = Instance.new"TextBox"
 ap.BackgroundColor3 = ad.ObjectColor
 		ap.BorderSizePixel = 0
 		ap.ClearTextOnFocus = true
-		ap.Font = Enum.Font.GothamBold
-		ap.TextColor3 = Color3.new(1, 1, 1)
-		ap.TextSize = 13
-		ap.PlaceholderText = "Search"
+		ap.Font = Enum.Font.GothamMedium
+		ap.PlaceholderColor3 = ad.TextMuted
+		ap.TextColor3 = ad.TextPrimary
+		ap.TextSize = 12.5
+		ap.PlaceholderText = "Search..."
 		ap.Text = ""
-		ap.Size = UDim2.fromOffset(150, 20)
-		ae(ap, 4)
-		af(ap, { Bottom = 4 })
+		ap.Size = UDim2.new(1, 0, 0, 26)
+		ae(ap, 7)
+		ad.AddStroke(ap, ad.StrokeColor, 1, 0.45)
+		af(ap, { Left = 8, Right = 8 })
 		ap.Parent = an
 
 ak = am
@@ -44292,7 +44419,7 @@ const ax = if an then an.AbsolutePosition.Y + ac:GetGuiInset().Y else aj
 	aq.Position = UDim2.fromOffset(aw, ax)
 	aq.Parent = am
 
-const ay = ai(at.Bar, "Close", UDim2.new(1, -90, 0, 3.5))
+const ay = ai(at.Bar, "Close", UDim2.new(1, -98, 0.5, -11))
 	ay.Activated:Once(function()
 		aq:Destroy()
 	end)
@@ -44588,29 +44715,42 @@ const function an()
 am = ao
 
 ao.BackgroundTransparency = 1
-		ao.Size = UDim2.new(1, -20, 0, 20)
+		ao.Size = UDim2.new(1, 0, 0, 22)
+		ak(ao, 6)
 
 const ap = Instance.new"TextButton"
 ap.AutoButtonColor = false
-		ap.BackgroundTransparency = 0.4
+		ap.BackgroundColor3 = aj.ObjectColor
+		ap.BackgroundTransparency = 0
 		ap.BorderSizePixel = 0
-		ap.Font = Enum.Font.SourceSans
-		ap.TextColor3 = Color3.new(1, 1, 1)
-		ap.TextSize = 18
-		ap.Size = UDim2.fromOffset(20, 20)
-		ak(ap, 6)
-		aj.AddStroke(ap, aj.StrokeColor, 1, 0.5)
+		ap.Text = ""
+		ap.Position = UDim2.new(0, 0, 0.5, -9)
+		ap.Size = UDim2.fromOffset(36, 18)
+		ak(ap, 9)
+		const aq = aj.AddStroke(ap, aj.StrokeColor, 1, 0.35)
+		aq.Name = "TrackStroke"
 		ap.Parent = ao
 
-const aq = Instance.new"TextLabel"
-aq.BackgroundTransparency = 1
-		aq.Font = Enum.Font.GothamMedium
-		aq.TextColor3 = aj.TextPrimary
-		aq.TextSize = 13
-		aq.TextXAlignment = Enum.TextXAlignment.Left
-		aq.Position = UDim2.fromOffset(25, 0)
-		aq.Size = UDim2.fromOffset(0, 20)
-		aq.Parent = ap
+const ar = Instance.new"Frame"
+ar.Name = "Knob"
+		ar.BackgroundColor3 = Color3.fromRGB(205, 214, 235)
+		ar.BorderSizePixel = 0
+		ar.Position = UDim2.fromOffset(2, 2)
+		ar.Size = UDim2.fromOffset(14, 14)
+		ak(ar, 7)
+		ar.Parent = ap
+
+const as = Instance.new"TextLabel"
+as.Name = "Label"
+		as.BackgroundTransparency = 1
+		as.Font = Enum.Font.GothamMedium
+		as.TextColor3 = Color3.fromRGB(210, 218, 236)
+		as.TextSize = 12.5
+		as.TextTruncate = Enum.TextTruncate.AtEnd
+		as.TextXAlignment = Enum.TextXAlignment.Left
+		as.Position = UDim2.fromOffset(44, 0)
+		as.Size = UDim2.new(1, -44, 1, 0)
+		as.Parent = ao
 	end
 
 return (am
@@ -44634,147 +44774,196 @@ const aw = if at then at.Confirm else nil
 	const ay = if aw then ah(ap, aw, ax) else nil
 
 const az = au.TextButton
-	aj.BindMainColor(az)
+	const aA = az.TrackStroke
+	const aB = az.Knob
+	const aC = au.Label
+	aC.Text = ap
 
-const aA = az.TextLabel
-	aA.Text = ap
-
-const aB = if at then at.Indent else nil
-	const aC = if at then at.Tooltip else nil
-	const aD = if at then at.Settings else nil
-
-if aB then
-		const aE = Instance.new"ImageLabel"
-aE.BackgroundTransparency = 1
-		aE.Image = aj.IndentIcon
-		aE.Position = UDim2.fromOffset(5, 4)
-		aE.Size = UDim2.fromOffset(12, 12)
-		aE.Parent = au
-		az.Position = UDim2.fromOffset(22, 0)
-	end
-
-if aC then
-		const aE = Instance.new"ImageButton"
-aE.AutoButtonColor = false
-		aE.BackgroundTransparency = 1
-		aE.Image = "rbxassetid://10723415903"
-		aE.ImageTransparency = 0.5
-		aE.Position = UDim2.new(1, if aD then -39 else -15, 0, 2.5)
-		aE.Size = UDim2.fromOffset(15, 15)
-		aE.Parent = au
-
-aE.Activated:Connect(function()
-			const aF = ac.Notify
-aF(ap, aC)
-		end)
-	end
+const aD = if at then at.Indent else nil
+	const aE = if at then at.Tooltip else nil
+	const aF = if at then at.Settings else nil
 
 if aD then
-		const aE = if aB then 47 else 25
-		const aF = if aC then 43 else 24
-		aA.Position = UDim2.fromOffset(aE, 0)
-		aA.Size = UDim2.new(1, -aE - aF, 0, 20)
-		aA.Parent = au
-
-const aG = Instance.new"TextButton"
-aG.AutoButtonColor = false
-		aG.BackgroundColor3 = aj.ObjectColor
-		aG.BackgroundTransparency = 0.35
-		aG.BorderSizePixel = 0
-		aG.Text = ""
-		aG.Position = UDim2.new(1, -13, 0, 0)
-		aG.Size = UDim2.fromOffset(20, 20)
-		ak(aG, 4)
+		const aG = Instance.new"ImageLabel"
+aG.BackgroundTransparency = 1
+		aG.Image = aj.IndentIcon
+		aG.ImageColor3 = aj.TextMuted
+		aG.Position = UDim2.new(0, 4, 0.5, -6)
+		aG.Size = UDim2.fromOffset(12, 12)
 		aG.Parent = au
+		az.Position = UDim2.new(0, 22, 0.5, -9)
+	end
 
-const aH = Instance.new"ImageLabel"
-aH.BackgroundTransparency = 1
-		aH.Image = aj.SettingsIcon
-		aH.ImageColor3 = Color3.fromRGB(200, 200, 200)
-		aH.Position = UDim2.fromOffset(3, 3)
-		aH.Size = UDim2.fromOffset(14, 14)
-		aH.Parent = aG
+const aG = if aD then 66 else 44
+	const aH = (if aF then 26 else 0) + (if aE then 22 else 0)
+	aC.Position = UDim2.fromOffset(aG, 0)
+	aC.Size = UDim2.new(1, -aG - aH, 1, 0)
 
-aG.Activated:Connect(function()
-			af.RunAction(aD)
+if aE then
+		const aI = Instance.new"ImageButton"
+aI.AutoButtonColor = false
+		aI.BackgroundTransparency = 1
+		aI.Image = "rbxassetid://10723415903"
+		aI.ImageColor3 = aj.TextMuted
+		aI.ImageTransparency = 0.25
+		aI.Position = UDim2.new(1, if aF then -44 else -18, 0.5, -8)
+		aI.Size = UDim2.fromOffset(16, 16)
+		aI.Parent = au
+
+aI.MouseEnter:Connect(function()
+			aI.ImageTransparency = 0
+		end)
+		aI.MouseLeave:Connect(function()
+			aI.ImageTransparency = 0.25
 		end)
 
-aG.MouseEnter:Connect(function()
-			ae:Create(aG, aj.Tween16, {
+aI.Activated:Connect(function()
+			const aJ = ac.Notify
+aJ(ap, aE)
+		end)
+	end
+
+if aF then
+		const aI = Instance.new"TextButton"
+aI.AutoButtonColor = false
+		aI.BackgroundColor3 = aj.ObjectColor
+		aI.BackgroundTransparency = 0.15
+		aI.BorderSizePixel = 0
+		aI.Text = ""
+		aI.Position = UDim2.new(1, -22, 0.5, -11)
+		aI.Size = UDim2.fromOffset(22, 22)
+		ak(aI, 6)
+		aj.AddStroke(aI, aj.StrokeColor, 1, 0.45)
+		aI.Parent = au
+
+const aJ = Instance.new"ImageLabel"
+aJ.BackgroundTransparency = 1
+		aJ.Image = aj.SettingsIcon
+		aJ.ImageColor3 = aj.TextMuted
+		aJ.Position = UDim2.fromOffset(4, 4)
+		aJ.Size = UDim2.fromOffset(14, 14)
+		aJ.Parent = aI
+
+aI.Activated:Connect(function()
+			af.RunAction(aF)
+		end)
+
+aI.MouseEnter:Connect(function()
+			ae:Create(aI, aj.Tween12, {
 				BackgroundColor3 = aj.ObjectLightColor,
 				BackgroundTransparency = 0,
 			}):Play()
 		end)
 
-aG.MouseLeave:Connect(function()
-			ae:Create(aG, aj.Tween16, {
+aI.MouseLeave:Connect(function()
+			ae:Create(aI, aj.Tween12, {
 				BackgroundColor3 = aj.ObjectColor,
-				BackgroundTransparency = 0.35,
+				BackgroundTransparency = 0.15,
 			}):Play()
 		end)
 	end
 
-const function aE() az.Text = if av then utf8.char(10003) else "" end
-	aE()
+const function aI(aJ)
+		const aK = if av then aj.MainColor() else aj.ObjectColor
+		const aL = if av then UDim2.fromOffset(20, 2) else UDim2.fromOffset(2, 2)
+		const aM = if av then Color3.new(1, 1, 1) else Color3.fromRGB(195, 205, 228)
+		const aN = if av then 0.78 else 0.35
+		const aO = if av then aj.TextPrimary else Color3.fromRGB(205, 214, 232)
 
-const function aF()
+if aJ then
+			ae:Create(az, aj.Tween12, { BackgroundColor3 = aK }):Play()
+			ae:Create(aB, aj.Tween12, {
+				Position = aL,
+				BackgroundColor3 = aM,
+			}):Play()
+			ae:Create(aA, aj.Tween12, { Transparency = aN }):Play()
+			ae:Create(aC, aj.Tween12, { TextColor3 = aO }):Play()
+		else
+			az.BackgroundColor3 = aK
+			aB.Position = aL
+			aB.BackgroundColor3 = aM
+			aA.Transparency = aN
+			aC.TextColor3 = aO
+		end
+	end
+	aI(false)
+
+aj.OnMainColorChanged(az, function(aJ)
+		if av then
+			az.BackgroundColor3 = aJ
+		end
+	end)
+
+az.MouseEnter:Connect(function()
+		if not av then
+			ae:Create(az, aj.Tween12, { BackgroundColor3 = aj.ObjectLightColor }):Play()
+		end
+	end)
+
+az.MouseLeave:Connect(function()
+		if not av then
+			ae:Create(az, aj.Tween12, { BackgroundColor3 = aj.ObjectColor }):Play()
+		end
+	end)
+
+const function aJ()
 if not at then
 			return true
 		end
 
-local aG
+local aK
 
 if at.Cannon and not ag.cannon then
-			aG = "You must enable the red cannon"
+			aK = "You must enable the red cannon"
 		elseif at.Bee then
 
 elseif at.Group then
-			local aH
+			local aL
 
-for aI, aJ in ad().Groups do
-				if aJ == al then
-					aH = true
+for aM, aN in ad().Groups do
+				if aN == al then
+					aL = true
 					break
 				end
 			end
 
-if not aH then
-				aG = "You must join the bss group"
+if not aL then
+				aK = "You must join the bss group"
 			end
 		end
 
-if aG then
-			const aH = ac.Notify
-aH(ap, aG, { Type = "warning" })
+if aK then
+			const aL = ac.Notify
+aL(ap, aK, { Type = "warning" })
 			return false
 		end
 
 return true
 	end
 
-const function aG(aH, aI)
-		if av == aH or aH and aI and not aF() then
+const function aK(aL, aM)
+		if av == aL or aL and aM and not aJ() then
 			return
 		end
 
-av = aH
-		aE()
+av = aL
+		aI(true)
 
-if aI and as then
+if aM and as then
 			as(aq, av)
 		end
 	end
 
 az.Activated:Connect(function()
-		const aH = not av
-		if not ay or ay(aH) then
-			aG(aH, true)
+		const aL = not av
+		if not ay or ay(aL) then
+			aK(aL, true)
 		end
 	end)
 
-af.BindUpdate(au, aq, function(aH)
-		if type(aH) == "boolean" then
-			aG(aH)
+af.BindUpdate(au, aq, function(aL)
+		if type(aL) == "boolean" then
+			aK(aL)
 		end
 	end)
 
@@ -44897,47 +45086,48 @@ am.BackgroundColor3 = ag.TabsBackColor
 		am.BackgroundTransparency = 1
 		am.BorderSizePixel = 0
 		am.ClipsDescendants = true
-		am.Size = UDim2.new(1, 0, 0, 23)
-		ah(am, 6)
-		ag.AddStroke(am, ag.StrokeColor, 1, 0.5)
+		am.Size = UDim2.new(1, 0, 0, 28)
+		ah(am, 8)
+		ag.AddStroke(am, ag.StrokeColor, 1, 0.45)
 
 const an = Instance.new"TextButton"
 an.AutoButtonColor = false
 		an.BackgroundColor3 = ag.FolderColor
 		an.BorderSizePixel = 0
 		an.ClipsDescendants = true
-		an.Size = UDim2.new(1, 0, 0, 23)
-		ah(an, 6)
+		an.Size = UDim2.new(1, 0, 0, 28)
+		ah(an, 8)
 		an.Parent = am
 
 const ao = Instance.new"TextLabel"
 ao.BackgroundTransparency = 1
 		ao.Font = Enum.Font.GothamBold
 		ao.TextColor3 = ag.TextPrimary
-		ao.TextSize = 13
+		ao.TextSize = 12.5
 		ao.TextXAlignment = Enum.TextXAlignment.Left
-		ao.Position = UDim2.fromOffset(9, 0)
-		ao.Size = UDim2.new(1, -38, 1, 0)
+		ao.Position = UDim2.fromOffset(12, 0)
+		ao.Size = UDim2.new(1, -40, 1, 0)
 		ao.Parent = an
 
 const ap = Instance.new"ImageLabel"
 ap.BackgroundTransparency = 1
 		ap.Image = ag.Indicator
+		ap.ImageColor3 = ag.TextMuted
 		ap.Rotation = 180
-		ap.Position = UDim2.new(1, -25, 0, 1)
-		ap.Size = UDim2.fromOffset(20, 20)
+		ap.Position = UDim2.new(1, -26, 0.5, -9)
+		ap.Size = UDim2.fromOffset(18, 18)
 		ap.Parent = an
 
 const aq = Instance.new"Frame"
 aq.Name = "Box"
 		aq.BackgroundTransparency = 1
 		aq.ClipsDescendants = true
-		aq.Position = UDim2.fromOffset(0, 21)
-		aq.Size = UDim2.new(1, 0, 1, -21)
+		aq.Position = UDim2.fromOffset(0, 28)
+		aq.Size = UDim2.new(1, 0, 1, -28)
 		aq.Visible = false
-		ah(aq, 4)
-		aj(aq, 4)
-		ai(aq, { Top = 12, Left = 12 })
+		ah(aq, 6)
+		aj(aq, 6)
+		ai(aq, { Top = 10, Bottom = 10, Left = 12, Right = 12 })
 		aq.Parent = am
 	end
 
@@ -44995,8 +45185,8 @@ if aF then
 			aG.Completed:Once(function(aH)
 				if aH == Enum.PlaybackState.Completed and not aB then
 					as.Visible = false
-					aw.BottomLeftRadius = UDim.new(0, 6)
-					aw.BottomRightRadius = UDim.new(0, 6)
+					aw.BottomLeftRadius = UDim.new(0, 8)
+					aw.BottomRightRadius = UDim.new(0, 8)
 				end
 			end)
 		end
@@ -45011,7 +45201,7 @@ const aF = af.Track(as, function()
 	end)
 
 const function aG()
-local aH = 31+ at.PaddingTop.Offset + at.PaddingBottom.Offset
+local aH = 30+ at.PaddingTop.Offset + at.PaddingBottom.Offset
 		local aI = 0
 
 for aJ, aK in as:GetChildren() do
@@ -45072,7 +45262,7 @@ if aL then
 			aw.BottomRightRadius = UDim.new(0, 0)
 		end
 
-aD(if aL then aG() else 23, not aL)
+aD(if aL then aG() else 28, not aL)
 
 ae:Create(ax, ag.Tween08, {
 			Rotation = if aL then 90 else 180,
@@ -45630,33 +45820,41 @@ ai = ak
 
 ak.BackgroundColor3 = af.ObjectColor
 		ak.BorderSizePixel = 0
-		ak.Size = UDim2.new(1, -15, 0, 20)
-		ag(ak, 4)
+		ak.ClipsDescendants = true
+		ak.Size = UDim2.new(1, 0, 0, 24)
+		ag(ak, 7)
+		af.AddStroke(ak, af.StrokeColor, 1, 0.45)
 
 const al = Instance.new"Frame"
-al.BackgroundColor3 = af.ObjectLightColor
+al.BackgroundColor3 = af.MainColor()
+		al.BackgroundTransparency = 0.22
 		al.BorderSizePixel = 0
-		al.Size = UDim2.fromOffset(0, 20)
-		ag(al, 4)
+		al.Size = UDim2.fromOffset(0, 24)
+		ag(al, 7)
 		al.Parent = ak
 
 const am = Instance.new"TextLabel"
 am.Name = "Title"
 		am.BackgroundTransparency = 1
 		am.Font = Enum.Font.GothamBold
-		am.TextColor3 = Color3.fromRGB(200, 200, 200)
-		am.TextSize = 13
+		am.TextColor3 = af.TextPrimary
+		am.TextSize = 12.5
+		am.TextTruncate = Enum.TextTruncate.AtEnd
 		am.TextXAlignment = Enum.TextXAlignment.Left
-		am.Position = UDim2.new(0, 0, 0.5, -10)
-		am.Size = UDim2.fromOffset(0, 20)
+		am.Position = UDim2.fromOffset(10, 0)
+		am.Size = UDim2.new(1, -68, 1, 0)
 		am.Parent = ak
 
-const an = am:Clone()
-		an.Name = "Value"
+const an = Instance.new"TextLabel"
+an.Name = "Value"
+		an.BackgroundTransparency = 1
+		an.Font = Enum.Font.GothamBold
+		an.TextColor3 = af.TextPrimary
+		an.TextSize = 12
 		an.TextXAlignment = Enum.TextXAlignment.Right
 		an.Text = "0"
-		an.Position = UDim2.new(1, -50, 0.5, -10)
-		an.Size = UDim2.fromOffset(45, 20)
+		an.Position = UDim2.new(1, -56, 0, 0)
+		an.Size = UDim2.fromOffset(48, 24)
 		an.Parent = ak
 
 const ao = Instance.new"Frame"
@@ -45671,15 +45869,16 @@ ap.ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomOffset
 		ap.Parent = ao
 
 const aq = Instance.new"TextBox"
-aq.BackgroundColor3 = af.ObjectLightColor
+aq.BackgroundColor3 = af.TabsBackColor
 		aq.BorderSizePixel = 0
 		aq.ClearTextOnFocus = false
-		aq.Font = am.Font
-		aq.TextColor3 = am.TextColor3
-		aq.TextSize = am.TextSize
-		aq.Size = UDim2.fromOffset(ah - 4, 16)
-		aq.Position = UDim2.new(1, -ah + 2, 0, 2)
-		ag(aq, 4)
+		aq.Font = Enum.Font.GothamBold
+		aq.TextColor3 = af.TextPrimary
+		aq.TextSize = 12
+		aq.Size = UDim2.fromOffset(ah - 6, 18)
+		aq.Position = UDim2.new(1, -ah + 3, 0.5, -9)
+		ag(aq, 5)
+		af.AddStroke(aq, af.StrokeColor, 1, 0.45)
 		aq.Parent = ak
 	end
 
@@ -45700,13 +45899,14 @@ return function(
 )
 	const as = aj()
 	const at = as.Frame
+	af.BindMainColor(at)
 	const au = as.Value
 
 const av = as.Drag
 	const aw = as.TextBox
 
 const ax = as.Title
-	ax.Text = `   {al}`
+	ax.Text = al
 
 const ay = if ar then ar.Indent else nil
 	const az = if ar then ar.Scale else nil
@@ -45717,9 +45917,9 @@ local aC = 0
 
 const function aD()
 		if az then
-			at.Size = UDim2.new(aC, av.Size.X.Offset * aC, 0, 20)
+			at.Size = UDim2.new(aC, av.Size.X.Offset * aC, 0, 24)
 		else
-			at.Size = UDim2.fromOffset(aC * av.AbsoluteSize.X, 20)
+			at.Size = UDim2.fromOffset(aC * av.AbsoluteSize.X, 24)
 		end
 	end
 
@@ -45798,7 +45998,8 @@ aI.BackgroundTransparency = 1
 const aJ = Instance.new"ImageLabel"
 aJ.BackgroundTransparency = 1
 		aJ.Image = af.IndentIcon
-		aJ.Position = UDim2.fromOffset(5, 4)
+		aJ.ImageColor3 = af.TextMuted
+		aJ.Position = UDim2.new(0, 4, 0.5, -6)
 		aJ.Size = UDim2.fromOffset(12, 12)
 		aJ.Parent = aI
 
@@ -46002,85 +46203,95 @@ ak = ar
 
 ar.BackgroundTransparency = 1
 		ar.ClipsDescendants = false
-		ar.Size = UDim2.fromOffset(200, 20)
+		ar.Size = UDim2.fromOffset(220, 24)
 
 const as = Instance.new"TextButton"
 as.AutoButtonColor = false
 		as.BackgroundColor3 = ag.ObjectColor
 		as.BorderSizePixel = 0
 		as.Font = Enum.Font.GothamBold
-		as.TextColor3 = Color3.fromRGB(200, 200, 200)
-		as.TextSize = 13
+		as.TextColor3 = ag.TextPrimary
+		as.TextSize = 12.5
+		as.TextTruncate = Enum.TextTruncate.AtEnd
 		as.TextXAlignment = Enum.TextXAlignment.Left
-		as.Size = UDim2.new(1, 0, 0, 20)
-		ah(as, 4)
+		as.Size = UDim2.new(1, 0, 0, 24)
+		ah(as, 7)
+		ag.AddStroke(as, ag.StrokeColor, 1, 0.45)
 		as.Parent = ar
 
 const at = Instance.new"ImageLabel"
 at.BackgroundTransparency = 1
 		at.Image = ag.Indicator
+		at.ImageColor3 = ag.TextMuted
 		at.Rotation = 180
-		at.Position = UDim2.new(1, -20, 0, 3)
+		at.Position = UDim2.new(1, -22, 0.5, -7.5)
 		at.Size = UDim2.fromOffset(15, 15)
 		at.Parent = as
 
 const au = Instance.new"Frame"
 au.AnchorPoint = Vector2.new(1, 0.5)
 		au.AutomaticSize = Enum.AutomaticSize.X
-		au.BackgroundColor3 = ag.ObjectLightColor
+		au.BackgroundColor3 = ag.MainColor()
+		au.BackgroundTransparency = 0.15
 		au.BorderSizePixel = 0
-		au.Position = UDim2.new(1, -25, 0.5, 0)
-		au.Size = UDim2.fromOffset(0, 14)
+		au.Position = UDim2.new(1, -28, 0.5, 0)
+		au.Size = UDim2.fromOffset(0, 16)
 		au.Visible = false
-		ah(au, 4)
-		ai(au, { Left = 5, Right = 5 })
+		ah(au, 5)
+		ai(au, { Left = 6, Right = 6 })
 		au.Parent = as
 
 const av = Instance.new"TextLabel"
 av.AutomaticSize = Enum.AutomaticSize.X
 		av.BackgroundTransparency = 1
 		av.Font = Enum.Font.GothamBold
-		av.TextColor3 = Color3.fromRGB(200, 200, 200)
+		av.TextColor3 = Color3.new(1, 1, 1)
 		av.TextSize = 11
 		av.Text = "0/0"
 		av.Size = UDim2.new(1, 0, 1, 0)
 		av.Parent = au
 
 const aw = Instance.new"Frame"
-aw.BackgroundColor3 = ag.ObjectColor
+aw.BackgroundColor3 = ag.ModalBackgroundColor
 		aw.BorderSizePixel = 0
-		aw.Position = UDim2.fromOffset(0, 24)
-		aw.Size = UDim2.new(1, 0, 1, -20)
-		ah(aw, 4)
+		aw.ClipsDescendants = true
+		aw.Position = UDim2.fromOffset(0, 28)
+		aw.Size = UDim2.new(1, 0, 0, 0)
+		aw.Visible = false
+		ah(aw, 8)
+		ag.AddStroke(aw, ag.StrokeColor, 1, 0.35)
 		aw.Parent = ar
 
 const ax = Instance.new"TextBox"
-ax.BackgroundColor3 = ag.ObjectLightColor
+ax.BackgroundColor3 = ag.ObjectColor
 		ax.BorderSizePixel = 0
 		ax.Font = Enum.Font.GothamMedium
-		ax.PlaceholderColor3 = Color3.fromRGB(165, 165, 165)
+		ax.PlaceholderColor3 = ag.TextMuted
 		ax.PlaceholderText = "Search..."
-		ax.TextColor3 = Color3.fromRGB(200, 200, 200)
-		ax.TextSize = 13
+		ax.TextColor3 = ag.TextPrimary
+		ax.TextSize = 12
 		ax.TextXAlignment = Enum.TextXAlignment.Left
 		ax.Text = ""
 		ax.Position = UDim2.fromOffset(4, 4)
-		ax.Size = UDim2.new(1, -8, 0, 20)
+		ax.Size = UDim2.new(1, -8, 0, 22)
 		ax.Visible = false
-		ah(ax, 4)
-		ai(ax, { Left = 7 })
+		ah(ax, 5)
+		ag.AddStroke(ax, ag.StrokeColor, 1, 0.45)
+		ai(ax, { Left = 8 })
 		ax.Parent = aw
 
 const ay = Instance.new"ScrollingFrame"
 ay.BackgroundTransparency = 1
 		ay.BorderSizePixel = 0
 		ay.CanvasSize = UDim2.new()
-		ay.ScrollBarThickness = 6
+		ay.ScrollBarThickness = 4
+		ay.ScrollBarImageColor3 = ag.StrokeColor
+		ay.ScrollBarImageTransparency = 0.4
 		ay.ScrollingDirection = Enum.ScrollingDirection.Y
 		ay.ScrollingEnabled = false
 		ay.Size = UDim2.fromScale(1, 1)
 		ay.Visible = false
-		ah(ay, 4)
+		ah(ay, 6)
 		aj(ay, 0)
 		ay.Parent = aw
 	end
@@ -46099,12 +46310,12 @@ const as = Instance.new"TextButton"
 as.AutoButtonColor = false
 	as.BackgroundTransparency = 1
 	as.BorderSizePixel = 0
-	as.Font = Enum.Font.GothamBold
-	as.TextColor3 = Color3.fromRGB(200, 200, 200)
-	as.TextSize = 14
+	as.Font = Enum.Font.GothamMedium
+	as.TextColor3 = ag.TextPrimary
+	as.TextSize = 12.5
 	as.TextXAlignment = Enum.TextXAlignment.Left
-	as.Size = UDim2.new(1, 0, 0, 20)
-	ah(as, 4)
+	as.Size = UDim2.new(1, 0, 0, 22)
+	ah(as, 5)
 
 al = as
 	return as:Clone()
@@ -46165,6 +46376,7 @@ const aH = aq()
 const aI = aH.TextButton
 	const aJ = aI.ImageLabel
 	const aK = aI.Frame
+	ag.BindMainColor(aK)
 	const aL = aK.TextLabel
 
 const aM = aH.Frame
@@ -46172,22 +46384,36 @@ const aM = aH.Frame
 
 const aO = aM.TextBox
 
+aI.MouseEnter:Connect(function()
+		ae:Create(aI, ag.Tween12, {
+			BackgroundColor3 = ag.ObjectLightColor,
+		}):Play()
+	end)
+
+aI.MouseLeave:Connect(function()
+		ae:Create(aI, ag.Tween12, {
+			BackgroundColor3 = ag.ObjectColor,
+		}):Play()
+	end)
+
 if aB.Full then
-		aH.Size = UDim2.new(1, -20, 0, 20)
+		aH.Size = UDim2.new(1, 0, 0, 24)
 	elseif aB.Width then
-		aH.Size = UDim2.fromOffset(aB.Width, 20)
+		aH.Size = UDim2.fromOffset(aB.Width, 24)
 	end
 
 if aD then
 		const aP = Instance.new"ImageLabel"
 aP.BackgroundTransparency = 1
 		aP.Image = ag.IndentIcon
-		aP.Position = UDim2.fromOffset(5, 4)
+		aP.ImageColor3 = ag.TextMuted
+		aP.Position = UDim2.new(0, 4, 0.5, -6)
 		aP.Size = UDim2.fromOffset(12, 12)
 		aP.Parent = aH
 
-aM.Position = UDim2.fromOffset(22, 24)
+aM.Position = UDim2.fromOffset(22, 28)
 		aI.Position = UDim2.fromOffset(22, 0)
+		aI.Size = UDim2.new(1, -22, 0, 24)
 	end
 
 local aP = false
@@ -46278,19 +46504,20 @@ ae:Create(aJ, ag.Tween08, {
 		}):Play()
 
 const a0 = #aC > 8
-		const a1 = if a_ then aW * 20 else 0
-		const a2 = math.min(a1, 160)
+		const a1 = if a_ then aW * 22 else 0
+		const a2 = math.min(a1, 176)
 		aN.Size = UDim2.new(1, 0, 0, a2)
 		aY(a1, a2)
 
-aN.Position = UDim2.fromOffset(0, if a0 then 28 else 0)
+aN.Position = UDim2.fromOffset(0, if a0 then 30 else 0)
 		aO.Visible = a_ and a0
 		aN.Visible = a_
+		aM.Visible = a_
 
-const a3 = (if a0 then 28 else 0) + a2
-		aM.Size = UDim2.new(1, 0, 0, if a_ then a3 else 0)
+const a3 = (if a0 then 30 else 0) + a2
+		aM.Size = UDim2.new(1, if aD then -22 else 0, 0, if a_ then a3 else 0)
 
-const a4 = if a_ then 24 + a3 else 20
+const a4 = if a_ then 28 + a3 else 24
 		if aA then aA(a4) end
 
 const a5 = ae:Create(aH, ag.LayoutTween, {
@@ -46335,7 +46562,7 @@ if aB.Values or #aC > 8 then
 			if aP then
 				aQ = string.lower(aO.Text)
 				aX()
-				aY(aW * 20, aN.Size.Y.Offset)
+				aY(aW * 22, aN.Size.Y.Offset)
 			end
 		end)
 
@@ -46427,7 +46654,7 @@ a9.BackgroundTransparency = 1
 						end
 					end
 
-a7.MouseEnter:Connect(function() a7.BackgroundTransparency = 0 end)
+a7.MouseEnter:Connect(function() a7.BackgroundTransparency = 0.18 end)
 					a7.MouseLeave:Connect(function() a7.BackgroundTransparency = 1 end)
 
 a7.Activated:Connect(function()
@@ -46737,10 +46964,10 @@ af = ak
 
 ak.BackgroundTransparency = 1
 		ak.Font = Enum.Font.GothamMedium
-		ak.TextColor3 = Color3.new(1, 1, 1)
-		ak.TextSize = 13
+		ak.TextColor3 = ae.TextPrimary
+		ak.TextSize = 12.5
 		ak.TextXAlignment = Enum.TextXAlignment.Left
-		ak.Size = UDim2.new(1, 0, 0, 17)
+		ak.Size = UDim2.new(1, 0, 0, 18)
 	end
 
 const ak = af:Clone()
@@ -46763,7 +46990,8 @@ al.BackgroundTransparency = 1
 const am = Instance.new"ImageLabel"
 am.BackgroundTransparency = 1
 		am.Image = ae.IndentIcon
-		am.Position = UDim2.fromOffset(5, 2.5)
+		am.ImageColor3 = ae.TextMuted
+		am.Position = UDim2.new(0, 4, 0.5, -6)
 		am.Size = UDim2.fromOffset(12, 12)
 		am.Parent = al
 
@@ -48608,6 +48836,22 @@ const ac = a.Z()
 
 return ab.Tab("Settings", ac.SettingsIcon, {
 	ab.Folder("Movement", {
+		ab.Dropdown("Movement Mode", "movement_mode", { "Walk", "Tween" }, "Walk", { Full = true }),
+		ab.Label("Warning: Tween flies directly (BSS detect risk)", nil, {
+			Indent = true,
+			ShowIf = { Id = "movement_mode", Value = "Tween" },
+		}),
+		ab.Slider("Tween Speed (studs/s)", "tween_speed", 25, 180, 80, {
+			Indent = true,
+			ShowIf = { Id = "movement_mode", Value = "Tween" },
+		}),
+		ab.Switch("Custom WalkSpeed", "walkspeed_enabled", false, {
+			Tooltip = "Tang toc do chay bo (co rui ro bi BSS detect; giu <=50 neu chay Night Memory Match)",
+		}),
+		ab.Slider("WalkSpeed", "walkspeed_value", 20, 120, 55, {
+			Indent = true,
+			ShowIf = { Id = "walkspeed_enabled" },
+		}),
 		ab.Switch("Use Red Cannon", "cannon", false),
 		ab.Switch("Use Jump Shortcuts", "jump_shortcuts", false),
 		ab.Switch("Use Glider", "glider", false),
@@ -48772,7 +49016,7 @@ return "Atlas v1.3.0"
 end a.bt=function()local ab=a.cache.bt if not ab then ab={c=aa()}a.cache.bt=ab end return ab.c end end do local function aa()
 const ab = a.Z()
 
-const ac = Color3.fromRGB(44, 47, 61)
+const ac = ab.ObjectColor
 const ad = 8
 
 const function ae(af, ag, ah, ai)
@@ -48780,7 +49024,7 @@ const aj = Instance.new"TextLabel"
 aj.Name = ag
 	aj.BackgroundTransparency = 1
 	aj.Font = ah
-	aj.TextColor3 = Color3.new(1, 1, 1)
+	aj.TextColor3 = ab.TextPrimary
 	aj.TextSize = ai
 	aj.TextXAlignment = Enum.TextXAlignment.Left
 	aj.TextYAlignment = Enum.TextYAlignment.Top
@@ -48807,11 +49051,12 @@ ag = ai
 
 ai.Active = true
 		ai.AutomaticSize = Enum.AutomaticSize.Y
-		ai.BackgroundColor3 = ab.BackgroundColor
-		ai.BackgroundTransparency = 0.05
+		ai.BackgroundColor3 = ab.ModalBackgroundColor
+		ai.BackgroundTransparency = 0.04
 		ai.BorderSizePixel = 0
 		ai.Size = UDim2.fromScale(1, 0)
 		ab.AddCorner(ai, 10)
+		ab.AddStroke(ai, ab.StrokeColor, 1.1, 0.3)
 		ab.AddPadding(ai, { Top = 14, Bottom = 14, Left = 14, Right = 14 })
 		ab.AddListLayout(ai, 8)
 
@@ -48828,6 +49073,7 @@ const al = ae(ak, "Title", Enum.Font.GothamBold, 14)
 		al.TextWrapped = true
 
 const am = ae(ak, "Countdown", Enum.Font.GothamMedium, 11)
+		am.TextColor3 = ab.TextMuted
 		am.AnchorPoint = Vector2.new(1, 0)
 		am.TextXAlignment = Enum.TextXAlignment.Right
 		am.TextYAlignment = Enum.TextYAlignment.Center
@@ -48838,12 +49084,14 @@ const an = Instance.new"ImageButton"
 an.AnchorPoint = Vector2.new(1, 0)
 		an.BackgroundTransparency = 1
 		an.Image = ab.Indicator
+		an.ImageColor3 = ab.TextMuted
 		an.Rotation = 90
 		an.Position = UDim2.fromScale(1, 0)
 		an.Size = UDim2.fromOffset(16, 16)
 		an.Parent = ak
 
 const ao = ae(aj, "Description", Enum.Font.Gotham, 12)
+		ao.TextColor3 = ab.TextMuted
 		ao.AutomaticSize = Enum.AutomaticSize.Y
 		ao.Size = UDim2.fromScale(1, 0)
 		ao.TextWrapped = true
@@ -48869,9 +49117,9 @@ end
 const function ai(aj, ak, al)
 const am = Instance.new"TextButton"
 am.AutoButtonColor = true
-	am.BackgroundColor3 = if ak == 1 then ab.OriginalColor else ac
+	am.BackgroundColor3 = if ak == 1 then ab.MainColor() else ac
 	am.BorderSizePixel = 0
-	am.Font = Enum.Font.GothamMedium
+	am.Font = Enum.Font.GothamBold
 	am.TextColor3 = Color3.new(1, 1, 1)
 	am.TextSize = 12
 	am.Text = aj
@@ -48879,7 +49127,10 @@ am.AutoButtonColor = true
 
 const an = ad * (al - 1)
 	am.Size = UDim2.new(1 / al, -an / al, 1, 0)
-	ab.AddCorner(am, 6)
+	ab.AddCorner(am, 7)
+	if ak ~= 1 then
+		ab.AddStroke(am, ab.StrokeColor, 1, 0.45)
+	end
 	return am
 end
 
@@ -49008,8 +49259,9 @@ local ad
 const function ae(af, ag, ah)
 const ai = ac(af, ag, UDim2.fromOffset(ah, 2))
 	ai.Name = ag .. "Button"
-	ai.BackgroundTransparency = 0
-	ai.Size = UDim2.fromOffset(60, 20)
+	ai.BackgroundColor3 = ab.ObjectColor
+	ai.BackgroundTransparency = 0.1
+	ai.Size = UDim2.fromOffset(64, 22)
 	return ai
 end
 
@@ -49017,17 +49269,18 @@ const function af()
 	const ag = Instance.new"Frame"
 ag.Active = true
 	ag.BackgroundColor3 = ab.BackgroundColor
-	ag.BackgroundTransparency = 0.05
+	ag.BackgroundTransparency = 0.04
 	ag.BorderSizePixel = 0
 	ag.ClipsDescendants = true
 	ag.Visible = false
-	ab.AddCorner(ag, 5)
+	ab.AddCorner(ag, 10)
+	ab.AddStroke(ag, ab.StrokeColor, 1.2, 0.25)
 
 const ah = Instance.new"Frame"
 ah.Name = "Controls"
 	ah.BackgroundTransparency = 1
-	ah.Position = UDim2.fromOffset(5, 29)
-	ah.Size = UDim2.new(1, -10, 0, 24)
+	ah.Position = UDim2.fromOffset(8, 38)
+	ah.Size = UDim2.new(1, -16, 0, 26)
 	ah.Parent = ag
 
 const ai = Instance.new"ScrollingFrame"
@@ -49036,10 +49289,12 @@ ai.AutomaticCanvasSize = Enum.AutomaticSize.XY
 	ai.BorderSizePixel = 0
 	ai.CanvasSize = UDim2.new()
 	ai.ElasticBehavior = Enum.ElasticBehavior.Never
-	ai.ScrollBarThickness = 6
+	ai.ScrollBarThickness = 4
+	ai.ScrollBarImageColor3 = ab.StrokeColor
+	ai.ScrollBarImageTransparency = 0.45
 	ai.ScrollingDirection = Enum.ScrollingDirection.XY
-	ai.Position = UDim2.fromOffset(5, 58)
-	ai.Size = UDim2.new(1, -10, 1, -63)
+	ai.Position = UDim2.fromOffset(8, 70)
+	ai.Size = UDim2.new(1, -16, 1, -78)
 	const aj = ab.AddListLayout(ai, 4)
 	ai.Parent = ag
 
@@ -49048,7 +49303,7 @@ return {
 		Box = ai,
 		Layout = aj,
 		CopyButton = ae(ah, "Copy", 0),
-		ClearButton = ae(ah, "Clear", 64),
+		ClearButton = ae(ah, "Clear", 70),
 	}
 end
 
@@ -49628,9 +49883,9 @@ const af = ae.AddCorner
 const ag = ae.AddPadding
 const ah = ae.AddListLayout
 
-const ai = 95
-const aj = 30
-const ak = 23
+const ai = 122
+const aj = 40
+const ak = 26
 
 local al
 local am
@@ -49645,28 +49900,40 @@ const function ap()
 
 const aq = (Instance.new"TextButton")
 aq.AutoButtonColor = false
-	aq.BackgroundColor3 = Color3.new(1, 1, 1)
-	aq.BackgroundTransparency = 0.96
+	aq.BackgroundColor3 = ae.ObjectColor
+	aq.BackgroundTransparency = 1
 	aq.BorderSizePixel = 0
 	aq.Text = ""
-	aq.Size = UDim2.new(1, 0, 0, 23)
-	af(aq, 4)
+	aq.Size = UDim2.new(1, 0, 0, 28)
+	af(aq, 7)
 
-const ar = Instance.new"ImageLabel"
-ar.BackgroundTransparency = 1
-	ar.Position = UDim2.fromOffset(6, 6)
-	ar.Size = UDim2.fromOffset(12, 12)
+const ar = Instance.new"Frame"
+ar.Name = "Accent"
+	ar.BackgroundColor3 = ae.MainColor()
+	ar.BackgroundTransparency = 1
+	ar.BorderSizePixel = 0
+	ar.Position = UDim2.new(0, 3, 0.5, -8)
+	ar.Size = UDim2.fromOffset(3, 16)
+	af(ar, 2)
 	ar.Parent = aq
 
-const as = Instance.new"TextLabel"
+const as = Instance.new"ImageLabel"
 as.BackgroundTransparency = 1
-	as.Font = Enum.Font.GothamBold
-	as.TextColor3 = Color3.fromRGB(237, 237, 237)
-	as.TextSize = 11.5
-	as.TextXAlignment = Enum.TextXAlignment.Left
-	as.Position = UDim2.fromOffset(22, 0)
-	as.Size = UDim2.new(1, -24, 1, 0)
+	as.ImageColor3 = ae.TextMuted
+	as.Position = UDim2.new(0, 11, 0.5, -7)
+	as.Size = UDim2.fromOffset(14, 14)
 	as.Parent = aq
+
+const at = Instance.new"TextLabel"
+at.BackgroundTransparency = 1
+	at.Font = Enum.Font.GothamBold
+	at.TextColor3 = ae.TextMuted
+	at.TextSize = 12
+	at.TextTruncate = Enum.TextTruncate.AtEnd
+	at.TextXAlignment = Enum.TextXAlignment.Left
+	at.Position = UDim2.fromOffset(30, 0)
+	at.Size = UDim2.new(1, -34, 1, 0)
+	at.Parent = aq
 
 al = aq
 	return aq:Clone()
@@ -49682,19 +49949,20 @@ ar.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	ar.BackgroundTransparency = 1
 	ar.BorderSizePixel = 0
 	ar.CanvasSize = UDim2.new()
-	ar.ScrollBarThickness = 5
-	ar.ScrollBarImageTransparency = 1
+	ar.ScrollBarThickness = 4
+	ar.ScrollBarImageColor3 = ae.StrokeColor
+	ar.ScrollBarImageTransparency = 0.5
 	ar.ScrollingDirection = Enum.ScrollingDirection.Y
 	ar.VerticalScrollBarInset = Enum.ScrollBarInset.None
 	ar.Position = UDim2.fromOffset(ai, aj)
 	ar.Size = UDim2.new(1, -ai, 1, -aj)
-	ag(ar, { Bottom = 5 })
+	ag(ar, { Bottom = 8 })
 
 const as = Instance.new"Frame"
 as.BackgroundTransparency = 1
 	as.BorderSizePixel = 0
-	as.Size = UDim2.new(1, -5, 1, 0)
-	ah(as, 5)
+	as.Size = UDim2.new(1, -8, 1, 0)
+	ah(as, 8)
 	as.Parent = ar
 
 am = ar
@@ -49711,9 +49979,9 @@ as.BackgroundTransparency = 1
 	as.BorderSizePixel = 0
 	as.ClipsDescendants = true
 	as.Position = UDim2.fromOffset(ai, aj)
-	as.Size = UDim2.new(1, -ai - 5, 0, ak)
+	as.Size = UDim2.new(1, -ai - 8, 0, ak)
 	as.Visible = false
-	ah(as, 4).FillDirection = Enum.FillDirection.Horizontal
+	ah(as, 6).FillDirection = Enum.FillDirection.Horizontal
 
 an = as
 	return as:Clone()
@@ -49730,25 +49998,38 @@ at.AutoButtonColor = false
 	at.BackgroundColor3 = ae.FolderColor
 	at.BorderSizePixel = 0
 	at.Font = Enum.Font.GothamBold
-	at.TextColor3 = Color3.fromRGB(237, 237, 237)
+	at.TextColor3 = ae.TextMuted
 	at.TextSize = 12
 	at.Size = UDim2.fromOffset(0, ak)
-	af(at, 4)
-	ag(at, { Left = 9, Right = 9 })
+	af(at, 7)
+	ae.AddStroke(at, ae.StrokeColor, 1, 0.52)
+	ag(at, { Left = 11, Right = 11 })
 
 ao = at
 	return at:Clone()
 end
 
-const function at(au, av)
+const function at(au, av, aw)
 
 if not au.Parent then
 		return
 	end
 
-ad:Create(au, ae.Tween16, {
+ad:Create(au, ae.Tween12, {
 		BackgroundTransparency = av,
 	}):Play()
+
+if aw ~= nil then
+		ad:Create(au.Accent, ae.Tween12, {
+			BackgroundTransparency = if aw then 0 else 1,
+		}):Play()
+		ad:Create(au.ImageLabel, ae.Tween12, {
+			ImageColor3 = if aw then Color3.new(1, 1, 1) else ae.TextMuted,
+		}):Play()
+		ad:Create(au.TextLabel, ae.Tween12, {
+			TextColor3 = if aw then ae.TextPrimary else ae.TextMuted,
+		}):Play()
+	end
 end
 
 const function au(av, aw, ax)
@@ -49758,6 +50039,7 @@ end
 
 return function(av, aw, ax, ay, az)
 	const aA = ap()
+	ae.BindMainColor(aA.Accent)
 	aA.TextLabel.Text = aw
 	aA.ImageLabel.Image = ax or ""
 	aA.Parent = av.TabButtons
@@ -49766,7 +50048,7 @@ const aB = av.Tabs
 	const aC = #aB + 1
 
 const aD = if az then ar() else nil
-	const aE = if aD then aj + ak + 4 else aj
+	const aE = if aD then aj + ak + 8 else aj
 
 if aD then
 		aD.Parent = av.Main
@@ -49799,14 +50081,14 @@ av.Main.Destroying:Once(function()
 aA.MouseEnter:Connect(function()
 		const aL = ac.SelectedTab
 		if not aL or aL.Index ~= aC then
-			at(aA, 0.9)
+			at(aA, 0.55)
 		end
 	end)
 
 aA.MouseLeave:Connect(function()
 		const aL = ac.SelectedTab
 		if not aL or aL.Index ~= aC then
-			at(aA, 0.96)
+			at(aA, 1)
 		end
 	end)
 
@@ -49837,8 +50119,9 @@ if aI == aN then return end
 
 for aO, aP in aH do
 			const aQ = aN == aP
-			aP.Button.BackgroundColor3 = if aQ then ae.ObjectLightColor else ae.FolderColor
-			aP.Button.BackgroundTransparency = 0
+			aP.Button.BackgroundColor3 = if aQ then ae.MainColor() else ae.FolderColor
+			aP.Button.BackgroundTransparency = if aQ then 0.08 else 0
+			aP.Button.TextColor3 = if aQ then Color3.new(1, 1, 1) else ae.TextMuted
 
 for aR, aS in aP.Folders do
 				aS.SetFiltered(not aQ)
@@ -49870,20 +50153,26 @@ const function aO(aP, aQ)
 const aS= { Button = aR, Folders = aQ }
 		table.insert(aH, aS)
 
+ae.OnMainColorChanged(aR, function(aT)
+			if aI == aS then
+				aR.BackgroundColor3 = aT
+			end
+		end)
+
 aR.MouseEnter:Connect(function()
 			if aI ~= aS then
-				ad:Create(aR, ae.Tween16, {
+				ad:Create(aR, ae.Tween12, {
 					BackgroundColor3 = ae.ObjectLightColor,
-					BackgroundTransparency = 0.3,
+					TextColor3 = ae.TextPrimary,
 				}):Play()
 			end
 		end)
 
 aR.MouseLeave:Connect(function()
 			if aI ~= aS then
-				ad:Create(aR, ae.Tween16, {
+				ad:Create(aR, ae.Tween12, {
 					BackgroundColor3 = ae.FolderColor,
-					BackgroundTransparency = 0,
+					TextColor3 = ae.TextMuted,
 				}):Play()
 			end
 		end)
@@ -49933,7 +50222,7 @@ if aK then
 		end
 
 au(aJ, av.Main, aR)
-		at(aA, if aR then 0.85 else 0.96)
+		at(aA, if aR then 0.14 else 1, aR)
 	end
 
 const function aR()
@@ -49994,24 +50283,25 @@ ah.BackgroundColor3 = ab.ObjectColor
 	ah.BorderSizePixel = 0
 	ah.ClearTextOnFocus = false
 	ah.Font = Enum.Font.GothamMedium
-	ah.PlaceholderColor3 = Color3.fromRGB(200, 200, 200)
-	ah.PlaceholderText = "Placeholder..."
-	ah.TextColor3 = Color3.fromRGB(200, 200, 200)
+	ah.PlaceholderColor3 = ab.TextMuted
+	ah.PlaceholderText = "Search settings, quests, tabs..."
+	ah.TextColor3 = ab.TextPrimary
 	ah.TextSize = 13
 	ah.TextXAlignment = Enum.TextXAlignment.Left
-	ah.Size = UDim2.new(1, -15, 0, 30)
-	ac(ah, 4)
-	ad(ah, { Left = 7 })
+	ah.Size = UDim2.new(1, 0, 0, 32)
+	ac(ah, 8)
+	ab.AddStroke(ah, ab.StrokeColor, 1, 0.4)
+	ad(ah, { Left = 10, Right = 10 })
 	ah.Parent = ag
 
 const ai = Instance.new"TextLabel"
 ai.BackgroundTransparency = 1
 	ai.Font = Enum.Font.GothamMedium
-	ai.TextColor3 = Color3.fromRGB(200, 200, 200)
-	ai.TextSize = 13
+	ai.TextColor3 = ab.TextMuted
+	ai.TextSize = 12.5
 	ai.TextXAlignment = Enum.TextXAlignment.Left
 	ai.Text = "Search settings by name or section."
-	ai.Size = UDim2.new(1, -15, 0, 16)
+	ai.Size = UDim2.new(1, 0, 0, 18)
 	ai.Parent = ag
 
 return {
@@ -50028,8 +50318,8 @@ ah.AutoButtonColor = false
 		ah.BackgroundTransparency = 0
 		ah.BorderSizePixel = 0
 		ah.Text = ""
-		ah.Size = UDim2.new(1, -15, 0, 48)
-		ac(ah, 4)
+		ah.Size = UDim2.new(1, 0, 0, 50)
+		ac(ah, 8)
 
 const ai = Instance.new"UIStroke"
 ai.Name = "SelectionOutline"
@@ -50041,39 +50331,40 @@ ai.Name = "SelectionOutline"
 const aj = Instance.new"TextLabel"
 aj.Name = "Title"
 		aj.BackgroundTransparency = 1
-		aj.Font = Enum.Font.GothamMedium
-		aj.TextColor3 = Color3.fromRGB(200, 200, 200)
-		aj.TextSize = 15
+		aj.Font = Enum.Font.GothamBold
+		aj.TextColor3 = ab.TextPrimary
+		aj.TextSize = 14
 		aj.TextTruncate = Enum.TextTruncate.AtEnd
 		aj.TextXAlignment = Enum.TextXAlignment.Left
-		aj.Position = UDim2.fromOffset(10, 5)
-		aj.Size = UDim2.new(1, -190, 0, 18)
+		aj.Position = UDim2.fromOffset(12, 6)
+		aj.Size = UDim2.new(1, -196, 0, 18)
 		aj.Parent = ah
 
 const ak = Instance.new"TextLabel"
 ak.Name = "Path"
 		ak.BackgroundTransparency = 1
 		ak.Font = Enum.Font.Gotham
-		ak.TextColor3 = Color3.fromRGB(165, 165, 165)
-		ak.TextTransparency = 0.1
-		ak.TextSize = 13
+		ak.TextColor3 = ab.TextMuted
+		ak.TextTransparency = 0.05
+		ak.TextSize = 12
 		ak.TextTruncate = Enum.TextTruncate.AtEnd
 		ak.TextXAlignment = Enum.TextXAlignment.Left
-		ak.Position = UDim2.fromOffset(10, 25)
-		ak.Size = UDim2.new(1, -190, 0, 16)
+		ak.Position = UDim2.fromOffset(12, 26)
+		ak.Size = UDim2.new(1, -196, 0, 16)
 		ak.Parent = ah
 
 const al = Instance.new"TextLabel"
 al.Name = "Value"
-		al.BackgroundColor3 = ab.ObjectLightColor
+		al.BackgroundColor3 = ab.ObjectColor
 		al.BorderSizePixel = 0
-		al.Font = Enum.Font.GothamMedium
-		al.TextColor3 = Color3.fromRGB(200, 200, 200)
-		al.TextSize = 14
+		al.Font = Enum.Font.GothamBold
+		al.TextColor3 = ab.TextPrimary
+		al.TextSize = 12.5
 		al.TextTruncate = Enum.TextTruncate.AtEnd
-		al.Position = UDim2.new(1, -182, 0.25, 0)
-		al.Size = UDim2.new(0, 146, 0.5, 0)
-		ac(al, 4)
+		al.Position = UDim2.new(1, -182, 0.5, -12)
+		al.Size = UDim2.fromOffset(146, 24)
+		ac(al, 6)
+		ab.AddStroke(al, ab.StrokeColor, 1, 0.5)
 		al.Parent = ah
 
 const am = Instance.new"TextButton"
@@ -50089,7 +50380,7 @@ for an = 1, 2 do
 			const ao = Instance.new"Frame"
 ao.Name = "Stroke"
 			ao.AnchorPoint = Vector2.new(0.5, 0.5)
-			ao.BackgroundColor3 = Color3.fromRGB(165, 170, 178)
+			ao.BackgroundColor3 = ab.TextMuted
 			ao.BorderSizePixel = 0
 			ao.Rotation = if an == 1 then 231 else 129
 			ao.Position = UDim2.fromOffset(8, if an == 1 then 6 else 10)
@@ -50411,23 +50702,37 @@ const ab = a.a()
 const ac = a.Z()
 
 return function(ad)
-	const ae = Instance.new"UIStroke"	ae.Name = "SearchHighlight"
-	ae.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	ae.Color = ac.MainColor()
-	ae.Thickness = 3
-	ae.Parent = ad
+	const ae = ad:FindFirstChildOfClass"UIStroke"	const af = if ae then ae.Enabled else false
+	if ae and ae.Name ~= "SearchHighlight" then
+		ae.Enabled = false
+	end
+
+const ag = Instance.new"UIStroke"
+ag.Name = "SearchHighlight"
+	ag.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	ag.Color = ac.MainColor()
+	ag.Thickness = 2.5
+	ag.Parent = ad
 
 task.delay(0.9, function()
-		if not ae.Parent then
+		if not ag.Parent then
+			if ae and ae.Parent then
+				ae.Enabled = af
+			end
 			return
 		end
 
-const af = ab:Create(ae, ac.Tween16, {
+const ah = ab:Create(ag, ac.Tween16, {
 			Transparency = 1,
 		})
 
-af.Completed:Once(function() ae:Destroy() end)
-		af:Play()
+ah.Completed:Once(function()
+			ag:Destroy()
+			if ae and ae.Parent then
+				ae.Enabled = af
+			end
+		end)
+		ah:Play()
 	end)
 end
 end a.bE=function()local ab=a.cache.bE if not ab then ab={c=aa()}a.cache.bE=ab end return ab.c end end do local function aa()
@@ -50453,121 +50758,137 @@ end
 end a.bF=function()local ab=a.cache.bF if not ab then ab={c=aa()}a.cache.bF=ab end return ab.c end end do local function aa()a.b()
 
 const ac = a.h()
+const ad = a.a()
+.TweenService
 
-const ad = a.aO()
-const ae = a.Z()
-const af = ae.AddCorner
-local ag
+const ae = a.aO()
+const af = a.Z()
+const ag = af.AddCorner
+local ah
+const function ai()
+	if not ah then
+		const aj = Instance.new"Frame"
+ah = aj
 
-const function ah()
-	if not ag then
-		const ai = Instance.new"Frame"
-ag = ai
+aj.BackgroundColor3 = af.ObjectColor
+		aj.BorderSizePixel = 0
+		aj.Size = UDim2.new(1, 0, 0, 24)
+		ag(aj, 7)
+		const ak = af.AddStroke(aj, af.StrokeColor, 1, 0.45)
+		ak.Name = "BorderStroke"
 
-ai.BackgroundColor3 = ae.ObjectColor
-		ai.BorderSizePixel = 0
-		ai.Size = UDim2.new(1, -15, 0, 20)
-		af(ai, 4)
-
-const aj = Instance.new"TextBox"
-aj.BackgroundTransparency = 1
-		aj.ClearTextOnFocus = false
-		aj.Font = Enum.Font.GothamBold
-		aj.MultiLine = false
-		aj.PlaceholderColor3 = Color3.fromRGB(200, 200, 200)
-		aj.TextColor3 = Color3.fromRGB(200, 200, 200)
-		aj.TextSize = 13
-		aj.TextXAlignment = Enum.TextXAlignment.Left
-		aj.Text = ""
-		aj.Position = UDim2.fromOffset(10, 0)
-		aj.Size = UDim2.new(1, -10, 1, 0)
-		aj.Parent = ai
+const al = Instance.new"TextBox"
+al.BackgroundTransparency = 1
+		al.ClearTextOnFocus = false
+		al.Font = Enum.Font.GothamMedium
+		al.MultiLine = false
+		al.PlaceholderColor3 = af.TextMuted
+		al.TextColor3 = af.TextPrimary
+		al.TextSize = 12.5
+		al.TextXAlignment = Enum.TextXAlignment.Left
+		al.Text = ""
+		al.Position = UDim2.fromOffset(10, 0)
+		al.Size = UDim2.new(1, -18, 1, 0)
+		al.Parent = aj
 	end
 
-return (ag
+return (ah
 
 ):Clone()
 end
 
 return function(
-	ai,
 	aj,
 	ak,
 	al,
 	am,
-	an
+	an,
+	ao
 )
-	const ao = ah()
-	const ap = ao.TextBox
+	const ap = ai()
+	const aq = ap.TextBox
+	const ar = ap.BorderStroke
 
-const aq = if an then an.Width else nil
-	const ar = if an then an.Number else nil
-	const as = if an then an.Clear else nil
+const as = if ao then ao.Width else nil
+	const at = if ao then ao.Number else nil
+	const au = if ao then ao.Clear else nil
 
-if aq then
-		ao.Size = UDim2.fromOffset(aq, 20)
+if as then
+		ap.Size = UDim2.fromOffset(as, 24)
 	end
 
-local at = if al == nil then "" else tostring(al)
+local av = if am == nil then "" else tostring(am)
 
-const function au(av)
-		ap.Text = if av then at elseif at == "" then aj else `{aj}: {at}`
+const function aw(ax)
+		aq.Text = if ax then av elseif av == "" then ak else `{ak}: {av}`
 	end
 
-au(false)
-	ap.Focused:Connect(function() au(true) end)
+aw(false)
+	aq.Focused:Connect(function()
+		aw(true)
+		ad:Create(ar, af.Tween12, {
+			Color = af.MainColor(),
+			Transparency = 0.1,
+		}):Play()
+	end)
 
-ap.FocusLost:Connect(function()
-		const av = if ar then tonumber(ap.Text) else ap.Text
-		if av then
-			at = tostring(av)
-			if am then
-				am(ak, av)
+aq.FocusLost:Connect(function()
+		ad:Create(ar, af.Tween12, {
+			Color = af.StrokeColor,
+			Transparency = 0.45,
+		}):Play()
+
+const ax = if at then tonumber(aq.Text) else aq.Text
+		if ax then
+			av = tostring(ax)
+			if an then
+				an(al, ax)
 			end
 		end
 
-if as then at = "" end
-		au(false)
+if au then av = "" end
+		aw(false)
 	end)
 
-ac.BindUpdate(ao, ak, function(av)
-		if as then
+ac.BindUpdate(ap, al, function(ax)
+		if au then
 			return
 		end
 
-if av == nil then
-			at = ""
-		elseif ar then
-			const aw = tonumber(av)
-			at = if aw then tostring(aw) else ""
+if ax == nil then
+			av = ""
+		elseif at then
+			const ay = tonumber(ax)
+			av = if ay then tostring(ay) else ""
 		else
-			at = tostring(av)
+			av = tostring(ax)
 		end
 
-au(ap:IsFocused())
+aw(aq:IsFocused())
 	end)
 
-local av = ao
-	if an and an.Indent then
-		av = Instance.new"Frame"
-av.BackgroundTransparency = 1
-		av.Size = if aq then UDim2.fromOffset(aq + 22, 20) else ao.Size
+local ax = ap
+	if ao and ao.Indent then
+		ax = Instance.new"Frame"
+ax.BackgroundTransparency = 1
+		ax.Size = if as then UDim2.fromOffset(as + 22, 24) else ap.Size
 
-const aw = Instance.new"ImageLabel"
-aw.BackgroundTransparency = 1
-		aw.Image = ae.IndentIcon
-		aw.Position = UDim2.fromOffset(5, 4)
-		aw.Size = UDim2.fromOffset(12, 12)
-		aw.Parent = av
+const ay = Instance.new"ImageLabel"
+ay.BackgroundTransparency = 1
+		ay.Image = af.IndentIcon
+		ay.ImageColor3 = af.TextMuted
+		ay.Position = UDim2.new(0, 4, 0.5, -6)
+		ay.Size = UDim2.fromOffset(12, 12)
+		ay.Parent = ax
 
-ao.Position = UDim2.fromOffset(22, 0)
-		ao.Size = UDim2.new(1, -22, 1, 0)
-		ao.Parent = av
+ap.Position = UDim2.fromOffset(22, 0)
+		ap.Size = UDim2.new(1, -22, 1, 0)
+		ap.Parent = ax
 	end
 
-ad.Bind(av, an and an.ShowIf)
-	av.Parent = ai
-	return av
+ae.Bind(ax, ao and ao.ShowIf)
+	ax.Parent = aj
+	return ax
 end
 end a.bG=function()local ab=a.cache.bG if not ab then ab={c=aa()}a.cache.bG=ab end return ab.c end end do local function aa()a.b()
 
@@ -50594,11 +50915,16 @@ aq.AutoButtonColor = false
 		aq.BorderSizePixel = 0
 		aq.ClipsDescendants = true
 		aq.Font = Enum.Font.GothamBold
-		aq.TextColor3 = Color3.fromRGB(245, 248, 255)
-		aq.TextSize = 13
-		aq.Size = UDim2.fromOffset(91, 22)
-		aj(aq, 6)
-		ai.AddStroke(aq, Color3.fromRGB(255, 255, 255), 1, 0.8)
+		aq.TextColor3 = Color3.fromRGB(248, 250, 255)
+		aq.TextSize = 12.5
+		aq.Size = UDim2.fromOffset(96, 26)
+		aj(aq, 7)
+		ai.AddStroke(aq, Color3.new(1, 1, 1), 1, 0.78)
+
+const ar = Instance.new"UIGradient"
+ar.Rotation = 90
+		ar.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(215, 220, 255))
+		ar.Parent = aq
 	end
 
 const aq = al:Clone()
@@ -50608,8 +50934,8 @@ const aq = al:Clone()
 const ar = if ap then ap.Confirm else nil
 	const as = if ar then ag(an, ar) else nil
 
-const at = ae:GetTextSize(an, 13, Enum.Font.GothamBold, Vector2.new(300, 0)).X + 22
-	aq.Size = UDim2.fromOffset(at, 22)
+const at = ae:GetTextSize(an, 12.5, Enum.Font.GothamBold, Vector2.new(300, 0)).X + 26
+	aq.Size = UDim2.fromOffset(at, 26)
 
 aq.MouseEnter:Connect(function()
 		af:Create(aq, ai.Tween12, {
@@ -50857,7 +51183,7 @@ const aY = (math.atan2(aX.Y, aX.X) + math.pi) / (2 * math.pi)
 		end)
 
 aC(aF, aG, aH)
-		const aV = af(aL.Bar, "Reset", UDim2.new(1, -155, 0, 3.5))
+		const aV = af(aL.Bar, "Reset", UDim2.new(1, -166, 0.5, -11))
 
 aV.Activated:Connect(function()
 			if aC then
@@ -51159,7 +51485,7 @@ ax.ScreenInsets = Enum.ScreenInsets.None
 const ay = ax.AbsoluteSize.X >= 850 and ax.AbsoluteSize.Y >= 500
 	ac.Desktop = ay
 
-const az = if ay then Vector2.new(780, 440) else Vector2.new(450, 280)
+const az = if ay then Vector2.new(820, 470) else Vector2.new(460, 290)
 	const aA= {}
 
 const aB = (Instance.new"Frame")
@@ -51167,73 +51493,80 @@ aB.Active = true
 	aB.BackgroundColor3 = al.BackgroundColor
 	aB.BorderSizePixel = 0
 	aB.ClipsDescendants = true
-	am(aB, 8)
-	al.AddStroke(aB, Color3.fromRGB(74, 86, 118), 1.2, 0.35)
+	am(aB, 10)
+	al.AddStroke(aB, al.StrokeColor, 1.2, 0.25)
 	aB.Parent = ax
 
 const aC = Instance.new"Frame"
 aC.BackgroundColor3 = al.TabsBackColor
 	aC.BorderSizePixel = 0
-	aC.Position = UDim2.fromOffset(0, 25)
-	aC.Size = UDim2.new(0, 90, 1, -25)
-	am(aC, 6)
-	al.AddStroke(aC, al.StrokeColor, 1, 0.65)
+	aC.Position = UDim2.fromOffset(0, 32)
+	aC.Size = UDim2.new(0, 114, 1, -32)
 	aC.Parent = aB
 
-const aD = Instance.new"ScrollingFrame"
-aD.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	aD.BackgroundTransparency = 1
+const aD = Instance.new"Frame"
+aD.AnchorPoint = Vector2.new(1, 0)
+	aD.BackgroundColor3 = al.StrokeColor
+	aD.BackgroundTransparency = 0.45
 	aD.BorderSizePixel = 0
-	aD.CanvasSize = UDim2.new()
-	aD.ScrollBarThickness = 0
-	aD.ScrollingDirection = Enum.ScrollingDirection.Y
-	aD.Position = UDim2.fromOffset(5, 5)
-	aD.Size = UDim2.new(1, -5, 1, -10)
-	an(aD, { Right = 10, Bottom = 10 })
-	ao(aD, 4)
+	aD.Position = UDim2.fromScale(1, 0)
+	aD.Size = UDim2.new(0, 1, 1, 0)
 	aD.Parent = aC
 
-const function aE(aF)
-		const aG = aF.X >= 700 and aF.Y >= 350
+const aE = Instance.new"ScrollingFrame"
+aE.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	aE.BackgroundTransparency = 1
+	aE.BorderSizePixel = 0
+	aE.CanvasSize = UDim2.new()
+	aE.ScrollBarThickness = 0
+	aE.ScrollingDirection = Enum.ScrollingDirection.Y
+	aE.Position = UDim2.fromOffset(6, 8)
+	aE.Size = UDim2.new(1, -12, 1, -16)
+	an(aE, { Bottom = 10 })
+	ao(aE, 5)
+	aE.Parent = aC
 
-if aG ~= ac.Desktop then
-			ac.Desktop = aG
+const function aF(aG)
+		const aH = aG.X >= 700 and aG.Y >= 350
 
-const aH = ac.SelectedTab
-			const aI = if aH then aA[aH.Index] else nil
+if aH ~= ac.Desktop then
+			ac.Desktop = aH
 
-if aI then
-				aI.SetLayout(aG)
+const aI = ac.SelectedTab
+			const aJ = if aI then aA[aI.Index] else nil
+
+if aJ then
+				aJ.SetLayout(aH)
 			end
 		end
 	end
 
-const aF = au(aB, aw, ax, az, Vector2.new(450, 280), {
-		OnSizeChanged = aE,
+const aG = au(aB, aw, ax, az, Vector2.new(460, 290), {
+		OnSizeChanged = aF,
 	})
 
-const aG = aF.Bar
-	const aH = aG.TextLabel
+const aH = aG.Bar
+	const aI = aH.TextLabel
 
-const function aI(aJ)
+const function aJ(aK)
 
-const aK = if aJ and aJ:match"%S"then aJ else nil
-		aH.Text = aK or aw
+const aL = if aK and aK:match"%S"then aK else nil
+		aI.Text = aL or aw
 	end
 
-aB.Position = al.CenteredPosition(ax.AbsoluteSize, aF.GetExpandedSize())
-	const aJ = at(ax, aB)
+aB.Position = al.CenteredPosition(ax.AbsoluteSize, aG.GetExpandedSize())
+	const aK = at(ax, aB)
 
 ac.Notify = aq(ax)
-	local aK
+	local aL
 
-const aL = ar(ax, aB)
-	const aM = ap(aG, "Console", UDim2.new(1, -90, 0.1, 0))
-	aM.Activated:Connect(aL.Toggle)
-	ac.Console = aL
+const aM = ar(ax, aB)
+	const aN = ap(aH, "Console", UDim2.new(1, -98, 0.5, -11))
+	aN.Activated:Connect(aM.Toggle)
+	ac.Console = aM
 
-ah.Add("keybinds", af.InputBegan:Connect(function(aN)
-		if aN.KeyCode == Enum.KeyCode.Semicolon then
+ah.Add("keybinds", af.InputBegan:Connect(function(aO)
+		if aO.KeyCode == Enum.KeyCode.Semicolon then
 			if af:GetFocusedTextBox() then
 				return
 			end
@@ -51242,21 +51575,21 @@ aB.Visible = not aB.Visible
 			return
 		end
 
-if aK then
-			if aN.KeyCode == Enum.KeyCode.Escape and aK.IsOpen() then
-				aK.Close()
+if aL then
+			if aO.KeyCode == Enum.KeyCode.Escape and aL.IsOpen() then
+				aL.Close()
 				return
 			end
 
-if aN.KeyCode == Enum.KeyCode.F and (
+if aO.KeyCode == Enum.KeyCode.F and (
 				af:IsKeyDown(Enum.KeyCode.LeftControl)
 				or af:IsKeyDown(Enum.KeyCode.RightControl)
 			) then
-				const aO = af:GetFocusedTextBox()
-				if not aO or aO == aK.TextBox then
+				const aP = af:GetFocusedTextBox()
+				if not aP or aP == aL.TextBox then
 					aB.Visible = true
-					aF.SetCollapsed(false)
-					aK.Toggle()
+					aG.SetCollapsed(false)
+					aL.Toggle()
 				end
 			end
 		end
@@ -51269,20 +51602,20 @@ ax.Destroying:Connect(function()
 ah.DisconnectAll()
 		ai.CancelAll()
 
-const aN = ac.Gyro
-		const aO = ac.Root
+const aO = ac.Gyro
+		const aP = ac.Root
 
-if aN then
-			aN:Destroy()
+if aO then
+			aO:Destroy()
 			ac.Gyro = nil
 		end
 
 ag(function()
-			return aO.AssemblyLinearVelocity.Magnitude > 0.1
+			return aP.AssemblyLinearVelocity.Magnitude > 0.1
 		end, 2)
 
-for aP in aj do
-			restorefunction(aP)
+for aQ in aj do
+			restorefunction(aQ)
 		end
 
 if _G.atlas == ax then
@@ -51290,24 +51623,24 @@ if _G.atlas == ax then
 		end
 	end)
 
-const aN= function(aN, aO)
-		aK = as(aN)
-		const aP = ap(aG, "Search", UDim2.new(1, -155, 0.1, 0))
-		aP.Activated:Connect(aK.Toggle)
+const aO= function(aO, aP)
+		aL = as(aO)
+		const aQ = ap(aH, "Search", UDim2.new(1, -166, 0.5, -11))
+		aQ.Activated:Connect(aL.Toggle)
 
-const aQ = av(aN, aO)
-		aK.SetItems(aQ)
+const aR = av(aO, aP)
+		aL.SetItems(aR)
 	end
 
 return {
 		Screen = ax,
 		Main = aB,
-		TabButtons = aD,
+		TabButtons = aE,
 		Tabs = aA,
 
-SetTitle = aI,
-		SetMobileToggle = aJ,
-		Load = aN,
+SetTitle = aJ,
+		SetMobileToggle = aK,
+		Load = aO,
 	}
 end
 end a.bK=function()local ab=a.cache.bK if not ab then ab={c=aa()}a.cache.bK=ab end return ab.c end end do local function aa()
@@ -52780,6 +53113,27 @@ pcall(ai.Jump)
 			else
 				ar = 0
 				aq = ay
+			end
+		end)
+	)
+end
+
+do
+	ah.Add(
+		"custom_walkspeed",
+		ae.Heartbeat:Connect(function()
+			if ak.walkspeed_enabled ~= true then
+				return
+			end
+
+const an = ag.Humanoid
+			if not an or an.Health <= 0 then
+				return
+			end
+
+const ao = math.clamp(ak.walkspeed_value or 55, 20, 120)
+			if an.WalkSpeed < ao then
+				an.WalkSpeed = ao
 			end
 		end)
 	)
