@@ -41252,7 +41252,14 @@ if ak.movement_mode == "Tween" and not aK then
 			if l > 0.01 then
 				const o = f.X + (h / l) * n
 				const p = f.Z + (i / l) * n
-				aL.CFrame = CFrame.new(o, f.Y, p) * aL.CFrame.Rotation
+				local q = f.Y
+				if g.Y > 1 then
+					const r = g.Y + 2.2
+					const s = r - f.Y
+					const t = m * k
+					q = f.Y + math.clamp(s, -t, t)
+				end
+				aL.CFrame = CFrame.new(o, q, p) * aL.CFrame.Rotation
 				aL.AssemblyLinearVelocity = Vector3.zero
 			end
 		else
@@ -53593,129 +53600,297 @@ return true
 end a.bS=function()local ab=a.cache.bS if not ab then ab={c=aa()}a.cache.bS=ab end return ab.c end end do local function aa()a.b()
 
 const ac = a.h().State
+const ad = a.e()
 
-const ad = a.i()
+const ae = a.i()
 .Find
 
-const ae = a.v()const af = ae.List
-const ag = ae.Items
+const af = a.v()const ag = af.List
+const ah = af.Items
 
-const ah = ag.Field
-const ai = ag.TokensIdMap
+const ai = ah.Field
+const aj = ah.TokensIdMap
 
-const aj = os.clock
-const ak = string.match
+const ak = os.clock
+const al = string.match
 
-const al
+const am = 1472135114
+const an = 2028574353
+const ao = 1629547638
 
-= {}
-
-const am= {
-	["rbxassetid://1629649299"] = "Focus",
-	["rbxassetid://1472256444"] = "Baby Love",
-	["rbxassetid://4097473201"] = "Dark Heat",
-	["http://www.roblox.com/asset/?id=253828517"] = "Melody",
-	["http://www.roblox.com/asset/?id=4528208186"] = "Flame Fuel",
-	["rbxassetid://8173559749"] = "Precision",
-	["rbxassetid://1442859163"] = "Red Boost",
-	["rbxassetid://1442863423"] = "Blue Boost",
+const ap= {
+	[1629649299] = "Focus",
+	[1472256444] = "Baby Love",
+	[4097473201] = "Dark Heat",
+	[253828517] = "Melody",
+	[4528208186] = "Flame Fuel",
+	[8173559749] = "Precision",
+	[1442859163] = "Red Boost",
+	[1442863423] = "Blue Boost",
 }
 
-const an = a.d()
-.Events
-const ao = getconnections(an.CollectibleEvent.OnClientEvent)[1].Function
-local ap
-const function aq(ar, as)
-if ar == "Spawn" then
-		const at = as
-const au, av, aw, ax = at.Dur, at.Pos, at.ID, at.Icon
-		const ay = at.Rainbow
+const aq= {}
 
-if not au or not av or not aw or not ax then
-			return ap(ar, at)
+const ar= {}
+const as= {}
+const at= {}
+
+local au = -1
+local av = 0
+
+const function aw(ax)
+if type(ax) ~= "string" or ax == "" then
+		return nil
+	end
+
+const ay = aq[ax]
+	if ay ~= nil then
+		return if ay == false then nil else ay
+	end
+
+const az = al(ax, "%d+")
+	const aA = if az then tonumber(az) else nil
+	aq[ax] = aA or false
+	return aA
+end
+
+const function ax(ay)
+	const az = aj[ay]
+	if az then
+		aj[ay] = nil
+		az.Bucket1[ay] = nil
+		const aA = az.Bucket2
+		if aA then
+			aA[ay] = nil
 		end
+	end
 
-const az = ad(av) or "None"
-		const aA = ah[az]
+const aA = as[ay]
+	if aA then
+		as[ay] = nil
+		if ar[aA] == ay then
+			ar[aA] = nil
+		end
+	end
+end
 
-if aA then
-			local aB
-local aC
+const function ay(az, aA, aB, aC, aD)
+	if aj[az] then
+		return
+	end
 
-if ax == "rbxassetid://1472135114" or ax == "rbxassetid://2028574353" then
-				const aD = aA.TreatToken
-				aD[aw] = av
-				aB = aD
-			elseif ax == "rbxassetid://1629547638" then
-				const aD = aA.TokenLink
-				aD[aw] = av
-				aB = aD
-			else
-				const aD = am[ax]
-				if aD then
-					const aE = aA.BuffToken
-					aE[aw] = { Pos = av, Name = aD }
-					aB = aE
-				else
-					local aE = al[ax]
-					if aE == nil then
-						const aF = ak(ax, "%d+")
-						aE = if aF then tonumber(aF) else nil
-						al[ax] = aE
-					end
+const aE = ae(aA) or "None"
+	const aF = ai[aE] or ai.None
+	if not aF then
+		return
+	end
 
-if ay then
-						const aF = aA.PriorityToken
-						const aG = aA.PriorityTokenLoot
-						aF[aw] = av
-						aG[aw] = av
-						aB = aF
-						aC = aG
+const aG = aw(aC)
+	local aH
+local aI
 
-else
-						const aF = aA.Token
-						aF[aw] = av
-						aB = aF
-					end
+if aG == am or aG == an then
+		const aJ = aF.TreatToken
+		aJ[az] = aA
+		aH = aJ
+	elseif aG == ao then
+		const aJ = aF.TokenLink
+		aJ[az] = aA
+		aH = aJ
+	else
+		const aJ = if aG then ap[aG] else nil
+		if aJ then
+			const aK = aF.BuffToken
+			aK[az] = { Pos = aA, Name = aJ }
+			aH = aK
+		elseif aD then
+			const aK = aF.PriorityToken
+			const aL = aF.PriorityTokenLoot
+			aK[az] = aA
+			aL[az] = aA
+			aH = aK
+			aI = aL
+		else
+			const aK = aF.Token
+			aK[az] = aA
+			aH = aK
+		end
+	end
+
+aj[az] = {
+		End = ak() + math.max(aB, 4),
+		Bucket1 = aH,
+		Bucket2 = aI,
+	}
+end
+
+const function az(aA, aB)
+	if type(aB) ~= "table" then
+		return
+	end
+
+if aA == "Spawn" then
+		const aC = aB
+const aD, aE, aF, aG = aC.Dur, aC.Pos, aC.ID, aC.Icon
+		if aE and aF then
+			ay(aF, aE, aD or 15, aG, aC.Rainbow)
+		end
+	elseif aA == "Collect" then
+		const aC = aB
+if aC.ID then
+			ax(aC.ID)
+		end
+	end
+end
+
+const function aA(aB, aC)
+const aD, aE = aC.X, aC.Z
+	for aF, aG in {
+		aB.Token,
+		aB.TokenLink,
+		aB.TreatToken,
+		aB.PriorityToken,
+		aB.PriorityTokenLoot,
+	} do
+		for aH, aI in aG do
+			if aH > 0 and aI then
+				const aJ = aI.X - aD
+				const aK = aI.Z - aE
+				if aJ * aJ + aK * aK <= 6.25 then
+					return true
 				end
 			end
-
-ai[aw] = {
-				End = aj() + au,
-				Bucket1 = aB,
-				Bucket2 = aC,
-			}
 		end
+	end
 
-if not ac.hide_tokens or ac.hide_honey_tokens and ax ~= "rbxassetid://1472135114" then
-			return ap(ar, at)
-		end
-	elseif ar == "Collect" then
-		const at = as
-const au = at.ID
-		const av = ai[au]
-
-if av then
-			ai[au] = nil
-			av.Bucket1[au] = nil
-
-const aw = av.Bucket2
-			if aw then
-				aw[au] = nil
+for aF, aG in aB.BuffToken do
+		if aF > 0 and aG then
+			const aH = aG.Pos.X - aD
+			const aI = aG.Pos.Z - aE
+			if aH * aH + aI * aI <= 6.25 then
+				return true
 			end
 		end
 	end
 
-if ar ~= "Spawn" then
-		return ap(ar, as)
+return false
+end
+
+const function aB(aC)
+const aD = aC:FindFirstChild"FrontDecal"
+if aD and aD:IsA"Decal"then
+		return aD.Texture
+	end
+	const aE = aC:FindFirstChildOfClass"Decal"
+if aE then
+		return aE.Texture
+	end
+	return ""
+end
+
+const function aC(aD)
+	const aE = ak()
+	if not aD and aE - av < 0.12 then
+		return
+	end
+	av = aE
+
+for aF, aG in as do
+		if not aG or not aG.Parent or aG.Transparency >= 0.65 or aG.Position.Y < -50 then
+			ax(aF)
+		end
+	end
+
+for aF, aG in at do
+		if not aF.Parent or aE >= aG then
+			at[aF] = nil
+		end
+	end
+
+const aF = workspace:FindFirstChild"Collectibles"
+if not aF then
+		return
+	end
+
+for aG, aH in aF:GetChildren() do
+		if not aH:IsA"BasePart"then
+			continue
+		end
+		if ar[aH] or at[aH] then
+			continue
+		end
+		if aH.Transparency >= 0.65 or aH.Position.Y < -50 then
+			continue
+		end
+
+const aI = aH.Position
+		const aJ = ae(aI) or "None"
+		const aK = ai[aJ] or ai.None
+		if not aK or aA(aK, aI) then
+			continue
+		end
+
+const aL = aB(aH)
+		const aM = au
+		au -= 1
+
+ar[aH] = aM
+		as[aM] = aH
+		ay(aM, aI, 18, aL, aH:FindFirstChild"Rainbow"~= nil)
 	end
 end
 
-if ao then
-	ap = hookfunction(ao, newcclosure(aq))
-	af[ao] = true
+const function aD(aE)
+	const aF = as[aE]
+	if aF then
+		at[aF] = ak() + 2.5
+	end
+	ax(aE)
 end
-return true
+
+const aE = a.d()
+.Events
+pcall(function()
+	if type(getconnections) ~= "function" or type(hookfunction) ~= "function" then
+		return
+	end
+
+const aF = getconnections(aE.CollectibleEvent.OnClientEvent)
+	const aG = aF and aF[1]
+	const aH = if aG then aG.Function else nil
+	if not aH then
+		return
+	end
+
+local aI	const function aJ(aK, aL)
+az(aK, aL)
+
+if aK == "Spawn" and type(aL) == "table" then
+			const aM = aL
+const aN = aw(aM.Icon)
+			if ac.hide_tokens and (not ac.hide_honey_tokens or aN == am) then
+				return nil
+			end
+		end
+
+return aI(aK, aL)
+	end
+
+aI = hookfunction(aH, if type(newcclosure) == "function" then newcclosure(aJ) else aJ)
+	ag[aH] = true
+end)
+
+ad.Add(
+	"collectible_event",
+	aE.CollectibleEvent.OnClientEvent:Connect(az)
+)
+
+task.defer(aC, true)
+
+return {
+	SyncCollectibles = aC,
+	MarkCollected = aD,
+}
 end a.bT=function()local ab=a.cache.bT if not ab then ab={c=aa()}a.cache.bT=ab end return ab.c end end do local function aa()
 const ab = a.v().Items
 const ac = a.e()
@@ -70758,21 +70933,20 @@ const ab = a.g()
 const ac = a.f()
 
 const ad = a.az()
-const ae = a.ay().Pathfind
-const af = a.i()
+const ae = a.i()
 
-ab.Add("movetofield", function(ag)
-	const ah = ac.Root
-	const ai = ah.Position
+ab.Add("movetofield", function(af)
+	const ag = ac.Root
+	const ah = ag.Position
 
-const aj = ac.FieldName
-	local ak = ac.FieldPosition
+const ai = ac.FieldName
+	local aj = ac.FieldPosition
 
-if not aj or not ak then
+if not ai or not aj then
 		return false
 	end
 
-if af.Find(ai) == aj then
+if ae.Find(ah) == ai then
 		return true
 	end
 
@@ -70780,15 +70954,15 @@ if not ad.GummyLeave() then
 		return false
 	end
 
-if aj == "Coconut Field" then
-		ak += Vector3.new(0, 0, -10)
+if ai == "Coconut Field" then
+		aj += Vector3.new(0, 0, -10)
 	end
 
-if not ae(ak, aj) then
+if not ad.Move(aj, ai) then
 		return false
 	end
 
-return af.Find(ah.Position) == aj
+return ae.Find(ag.Position) == ai
 end, true, { "IgnoreField" })
 
 ab.EnabledTasks.movetofield = true
@@ -72993,69 +73167,79 @@ const ae = a.cH()
 const af = a.b6()
 
 const ag = a.v().Items
-const ah = ag.Field
-const ai = ag.TokensIdMap
+const ah = a.bT()
+const ai = ag.Field
+const aj = ag.TokensIdMap
 
-const aj = 0.35
-const ak = 2.2
-const al = 25
+const ak = 0.35
+const al = 2.2
+const am = 25
 
-ab.Add("tokenlink", function(am)
-	const an = ac.FieldName
-	const ao = if an then ah[an] else nil
-	const ap = if ao then ao.TokenLink else nil
+ab.Add("tokenlink", function(an)
+	ah.SyncCollectibles()
 
-if not ap then
+const ao = ac.FieldName
+	const ap = if ao then ai[ao] else nil
+	const aq = if ap then ap.TokenLink else nil
+
+if not aq then
 		return false
 	end
 
-const aq = ac.Root
-	const ar = aq.Position
+const ar = ac.Root
+	const as = ar.Position
 
-const as = math.max(ac.Humanoid.WalkSpeed, 16)
-	const at = os.clock()
+const at = math.max(ac.Humanoid.WalkSpeed, 16)
+	const au = os.clock()
 
-local au, av
-	local aw = -math.huge
+local av, aw
+	local ax = -math.huge
 
-for ax, ay in ap do
-		if not am.IgnoreHeight and math.abs(ay.Y - ar.Y) > 6 then
+for ay, az in aq do
+		if not an.IgnoreHeight and math.abs(az.Y - as.Y) > 14 then
 			continue
 		end
 
 if
-			am.XFlame and not ae(ay, am.Origin, am.Range)
-			or am.Avoid and af(am.Avoid, ar, ay)
+			an.XFlame and not ae(az, an.Origin, an.Range)
+			or an.Avoid and af(an.Avoid, as, az)
 		then
 			continue
 		end
 
-const az = ay.X - ar.X
-		const aA = ay.Z - ar.Z
-		const aB = math.sqrt(az * az + aA * aA)
-		const aC = aB / as
+const aA = az.X - as.X
+		const aB = az.Z - as.Z
+		const aC = math.sqrt(aA * aA + aB * aB)
+		const aD = aC / at
 
-local aD = 0
-		const aE = ai[ax]
-		if aE then
-			const aF = (aE.End - at) - aC
-			if aF < aj then
+local aE = 0
+		const aF = aj[ay]
+		if aF then
+			const aG = (aF.End - au) - aD
+			if aG < ak then
 				continue
 			end
-			if aF < ak then
-				aD = al
+			if aG < al then
+				aE = am
 			end
 		end
 
-const aF = -aB + aD
-		if aF > aw then
-			aw = aF
-			au = ax
+const aG = -aC + aE
+		if aG > ax then
+			ax = aG
 			av = ay
+			aw = az
 		end
 	end
 
-return if av and au then ad(av, 4, ap, au, true) else true
+if aw and av then
+		const ay = ad(aw, 2.2, aq, av, true)
+		if ay then
+			ah.MarkCollected(av)
+		end
+		return ay
+	end
+	return true
 end, true, { "IgnorePrio" })
 
 ab.EnabledTasks.tokenlink = true
@@ -73071,163 +73255,173 @@ const ag = a.d()
 .GetBuffTile
 
 const ah = a.v().Items
-const ai = ah.Field
-const aj = ah.TokensIdMap
+const ai = a.bT()
+const aj = ah.Field
+const ak = ah.TokensIdMap
 
-const ak = 0.35
-const al = 2.0
-const am = 14
+const al = 0.35
+const am = 2.0
+const an = 14
 
-ab.Add("prioritytoken", function(an, ao)
-	const ap = ac.FieldName
-	const aq = if ap then ai[ap] else nil
+ab.Add("prioritytoken", function(ao, ap)
+	ai.SyncCollectibles()
 
-if not aq then
+const aq = ac.FieldName
+	const ar = if aq then aj[aq] else nil
+
+if not ar then
 		return false
 	end
 
-const ar = ac.Root
-	const as = ar.Position
+const as = ac.Root
+	const at = as.Position
 
-const at = math.max(ac.Humanoid.WalkSpeed, 16)
-	const au = os.clock()
+const au = math.max(ac.Humanoid.WalkSpeed, 16)
+	const av = os.clock()
 
-local av
-	local aw, ax
-	local ay = -math.huge
-	local az
-	const aA = aq.PriorityTokenLoot
-	for aB, aC in aA do
-		if not an.IgnoreHeight and math.abs(aC.Y - as.Y) > 6 then
+local aw
+	local ax, ay
+	local az = -math.huge
+	local aA
+	const aB = ar.PriorityTokenLoot
+	for aC, aD in aB do
+		if not ao.IgnoreHeight and math.abs(aD.Y - at.Y) > 14 then
 			continue
 		end
 
 if
-			an.XFlame and not ae(aC, an.Origin, an.Range)
-			or an.Avoid and af(an.Avoid, as, aC)
+			ao.XFlame and not ae(aD, ao.Origin, ao.Range)
+			or ao.Avoid and af(ao.Avoid, at, aD)
 		then
 			continue
 		end
 
-const aD = aC.X - as.X
-		const aE = aC.Z - as.Z
-		const aF = aD * aD + aE * aE
-		const aG = math.sqrt(aF)
-		const aH = aG / at
-
-local aI = 0
-		const aJ = aj[aB]
-		if aJ then
-			const aK = (aJ.End - au) - aH
-			if aK < ak then
-				continue
-			end
-			if aK < al then
-				aI = am
-			end
-		end
-
-const aK = -aG + aI + 4
-		if aK > ay then
-			ay = aK
-			az = aF
-			av = aA
-			aw = aB
-			ax = aC
-		end
-	end
-
-if not ao then
-		const aB = aq.PriorityToken
-		for aC, aD in aB do
-			if not an.IgnoreHeight and math.abs(aD.Y - as.Y) > 6 then
-				continue
-			end
-
-if
-				an.XFlame and not ae(aD, an.Origin, an.Range)
-				or an.Avoid and af(an.Avoid, as, aD)
-			then
-				continue
-			end
-
-const aE = aD.X - as.X
-			const aF = aD.Z - as.Z
-			const aG = aE * aE + aF * aF
-			const aH = math.sqrt(aG)
-			const aI = aH / at
+const aE = aD.X - at.X
+		const aF = aD.Z - at.Z
+		const aG = aE * aE + aF * aF
+		const aH = math.sqrt(aG)
+		const aI = aH / au
 
 local aJ = 0
-			const aK = aj[aC]
-			if aK then
-				const aL = (aK.End - au) - aI
-				if aL < ak then
-					continue
-				end
-				if aL < al then
-					aJ = am
-				end
+		const aK = ak[aC]
+		if aK then
+			const aL = (aK.End - av) - aI
+			if aL < al then
+				continue
 			end
-
-const aL = -aH + aJ
-			if aL > ay then
-				ay = aL
-				az = aG
-				av = aB
-				aw = aC
-				ax = aD
+			if aL < am then
+				aJ = an
 			end
 		end
 
-const aC = aq.BuffToken
-		local aD, aE
+const aL = -aH + aJ + 4
+		if aL > az then
+			az = aL
+			aA = aG
+			aw = aB
+			ax = aC
+			ay = aD
+		end
+	end
 
-const aF = workspace:GetServerTimeNow()
-		const aG = az
-
-for aH, aI in aC do
-			const aJ = aI.Pos
-			if not an.IgnoreHeight and math.abs(aJ.Y - as.Y) > 6 then
+if not ap then
+		const aC = ar.PriorityToken
+		for aD, aE in aC do
+			if not ao.IgnoreHeight and math.abs(aE.Y - at.Y) > 6 then
 				continue
 			end
-
-const aK = aJ.X - as.X
-			const aL = aJ.Z - as.Z
-			const aM = aK * aK + aL * aL
-
-if aG and aM >= aG then
-				continue
-			end
-
-const aN = ag(aI.Name)
-			const aO = if aN then (aN.TimerDur - (aF - aN.TimerStart)) else 0
-			const aP = if aN then (aO / aN.TimerDur) else 0
 
 if
-				aO > 4
-				or aD and aP > aD
-				or aD and aP == aD and aE and aM >= aE
-				or not ae(aJ, an.Origin, an.Range)
-				or an.Avoid and af(an.Avoid, as, aJ)
+				ao.XFlame and not ae(aE, ao.Origin, ao.Range)
+				or ao.Avoid and af(ao.Avoid, at, aE)
 			then
 				continue
 			end
 
-const aQ = aj[aH]
-			if aQ and aQ.End - au - ak < math.sqrt(aM) / at then
+const aF = aE.X - at.X
+			const aG = aE.Z - at.Z
+			const aH = aF * aF + aG * aG
+			const aI = math.sqrt(aH)
+			const aJ = aI / au
+
+local aK = 0
+			const aL = ak[aD]
+			if aL then
+				const aM = (aL.End - av) - aJ
+				if aM < al then
+					continue
+				end
+				if aM < am then
+					aK = an
+				end
+			end
+
+const aM = -aI + aK
+			if aM > az then
+				az = aM
+				aA = aH
+				aw = aC
+				ax = aD
+				ay = aE
+			end
+		end
+
+const aD = ar.BuffToken
+		local aE, aF
+
+const aG = workspace:GetServerTimeNow()
+		const aH = aA
+
+for aI, aJ in aD do
+			const aK = aJ.Pos
+			if not ao.IgnoreHeight and math.abs(aK.Y - at.Y) > 6 then
 				continue
 			end
 
-aD = aP
-			aE = aM
+const aL = aK.X - at.X
+			const aM = aK.Z - at.Z
+			const aN = aL * aL + aM * aM
 
-av = aC
-			aw = aH
-			ax = aJ
+if aH and aN >= aH then
+				continue
+			end
+
+const aO = ag(aJ.Name)
+			const aP = if aO then (aO.TimerDur - (aG - aO.TimerStart)) else 0
+			const aQ = if aO then (aP / aO.TimerDur) else 0
+
+if
+				aP > 4
+				or aE and aQ > aE
+				or aE and aQ == aE and aF and aN >= aF
+				or not ae(aK, ao.Origin, ao.Range)
+				or ao.Avoid and af(ao.Avoid, at, aK)
+			then
+				continue
+			end
+
+const aR = ak[aI]
+			if aR and aR.End - av - al < math.sqrt(aN) / au then
+				continue
+			end
+
+aE = aQ
+			aF = aN
+
+aw = aD
+			ax = aI
+			ay = aK
 		end
 	end
 
-return if ax and aw then ad(ax, 4, av, aw, true) else true
+if ay and ax then
+		const aC = ad(ay, 2.2, aw, ax, true)
+		if aC then
+			ai.MarkCollected(ax)
+		end
+		return aC
+	end
+	return true
 end, true, { "IgnorePrio" })
 
 ab.EnabledTasks.prioritytoken = true
@@ -73841,70 +74035,17 @@ const ah = a.az()
 const ai = a.b6()
 
 const aj = a.v().Items
-const ak = aj.Field
-const al = aj.TokensIdMap
+const ak = a.bT()
+const al = aj.Field
+const am = aj.TokensIdMap
 
-const am = 0.35
-const an = 2.0
-const ao = 10
-const ap = 5
-const aq = 100 const ar = 3.5
-const as = 4
-const at = 24
-
-const function au(
-	av,
-	aw,
-	ax,
-	ay,
-	az,
-	aA,
-	aB,
-	aC,
-	aD
-)
-	if not aw.IgnoreHeight and math.abs(az.Y - aA.Y) > 6 then
-		return
-	end
-
-if
-		not ag(az, aw.Origin, aw.Range)
-		or aw.Avoid and ai(aw.Avoid, aA, az)
-	then
-		return
-	end
-
-if aD and not af(az) then
-		return
-	end
-
-const aE = az.X - aA.X
-	const aF = az.Z - aA.Z
-	const aG = math.sqrt(aE * aE + aF * aF)
-	const aH = aG / aB
-
-local aI = false
-	const aJ = al[ay]
-	if aJ then
-		const aK = (aJ.End - aC) - aH
-		if aK < am then
-			return
-		end
-		if aK < an then
-			aI = true
-		end
-	end
-
-table.insert(av, {
-		Bucket = ax,
-		Id = ay,
-		Pos = az,
-		Dist = aG,
-		Dx = aE,
-		Dz = aF,
-		Urgent = aI,
-	})
-end
+const an = 0.35
+const ao = 2.0
+const ap = 10
+const aq = 5
+const ar = 100 const as = 3.5
+const at = 4
+const au = 24
 
 const function av(
 	aw,
@@ -73912,133 +74053,196 @@ const function av(
 	ay,
 	az,
 	aA,
-	aB
+	aB,
+	aC,
+	aD,
+	aE
 )
-	const aC = not ax.Loot
-		and not ax.Avoid
-		and (ae.balloons or ae.marks)
+	if not ax.IgnoreHeight and math.abs(aA.Y - aB.Y) > 14 then
+		return
+	end
 
-if ax.Loot2 or not ax.Loot and ae.honey_tokens then
-		const aD = ay.TreatToken
-		for aE, aF in aD do
-			au(aw, ax, aD, aE, aF, az, aA, aB, aC)
+if
+		not ag(aA, ax.Origin, ax.Range)
+		or ax.Avoid and ai(ax.Avoid, aB, aA)
+	then
+		return
+	end
+
+if aE and not af(aA) then
+		return
+	end
+
+const aF = aA.X - aB.X
+	const aG = aA.Z - aB.Z
+	const aH = math.sqrt(aF * aF + aG * aG)
+	const aI = aH / aC
+
+local aJ = false
+	const aK = am[az]
+	if aK then
+		const aL = (aK.End - aD) - aI
+		if aL < an then
+			return
+		end
+		if aL < ao then
+			aJ = true
 		end
 	end
 
-const aD = ay.BuffToken
-	for aE, aF in aD do
-		au(aw, ax, aD, aE, aF.Pos, az, aA, aB, aC)
-	end
-
-const aE = ay.Token
-	for aF, aG in aE do
-		au(aw, ax, aE, aF, aG, az, aA, aB, aC)
-	end
-
-if ax.IgnorePrio then
-		for aF, aG in { ay.PriorityToken, ay.PriorityTokenLoot, ay.TokenLink } do
-			for aH, aI in aG do
-				au(aw, ax, aG, aH, aI, az, aA, aB, false)
-			end
-		end
-	end
+table.insert(aw, {
+		Bucket = ay,
+		Id = az,
+		Pos = aA,
+		Dist = aH,
+		Dx = aF,
+		Dz = aG,
+		Urgent = aJ,
+	})
 end
 
 const function aw(
 	ax,
 	ay,
 	az,
-	aA
+	aA,
+	aB,
+	aC
 )
-const aB = #ax
-	if aB == 0 then
-		return nil
-	end
-	if aB == 1 then
-		return ax[1]
+	const aD = not ay.Loot
+		and not ay.Avoid
+		and (ae.balloons or ae.marks)
+
+if ay.Loot2 or not ay.Loot and ae.honey_tokens then
+		const aE = az.TreatToken
+		for aF, aG in aE do
+			av(ax, ay, aE, aF, aG, aA, aB, aC, aD)
+		end
 	end
 
-if aB > at then
-		table.sort(ax, function(aC, aD)
-			return aC.Dist < aD.Dist
+const aE = az.BuffToken
+	for aF, aG in aE do
+		av(ax, ay, aE, aF, aG.Pos, aA, aB, aC, aD)
+	end
+
+const aF = az.Token
+	for aG, aH in aF do
+		av(ax, ay, aF, aG, aH, aA, aB, aC, aD)
+	end
+
+if ay.IgnorePrio then
+		for aG, aH in { az.PriorityToken, az.PriorityTokenLoot, az.TokenLink } do
+			for aI, aJ in aH do
+				av(ax, ay, aH, aI, aJ, aA, aB, aC, false)
+			end
+		end
+	end
+end
+
+const function ax(
+	ay,
+	az,
+	aA,
+	aB
+)
+const aC = #ay
+	if aC == 0 then
+		return nil
+	end
+	if aC == 1 then
+		return ay[1]
+	end
+
+if aC > au then
+		table.sort(ay, function(aD, aE)
+			return aD.Dist < aE.Dist
 		end)
 	end
 
-const aC = math.min(aB, at)
-	local aD
-local aE = -math.huge
+const aD = math.min(aC, au)
+	local aE
+local aF = -math.huge
 
-for aF = 1, aC do
-		const aG = ax[aF]
-		local aH = -aG.Dist
+for aG = 1, aD do
+		const aH = ay[aG]
+		local aI = -aH.Dist
 
-if aG.Urgent then
-			aH += ao
+if aH.Urgent then
+			aI += ap
 		end
 
-if aA and aG.Dist > 0.5 then
-			const aI = 1 / aG.Dist
-			const aJ = (aG.Dx * aI) * ay + (aG.Dz * aI) * az
-			aH += aJ * ap
+if aB and aH.Dist > 0.5 then
+			const aJ = 1 / aH.Dist
+			const aK = (aH.Dx * aJ) * az + (aH.Dz * aJ) * aA
+			aI += aK * aq
 		end
 
-local aI = 0
-		for aJ = 1, aC do
-			if aF ~= aJ then
-				const aK = ax[aJ]
-				const aL = aG.Pos.X - aK.Pos.X
-				const aM = aG.Pos.Z - aK.Pos.Z
-				if aL * aL + aM * aM <= aq then
-					aI += 1
-					if aI >= as then
+local aJ = 0
+		for aK = 1, aD do
+			if aG ~= aK then
+				const aL = ay[aK]
+				const aM = aH.Pos.X - aL.Pos.X
+				const aN = aH.Pos.Z - aL.Pos.Z
+				if aM * aM + aN * aN <= ar then
+					aJ += 1
+					if aJ >= at then
 						break
 					end
 				end
 			end
 		end
-		aH += aI * ar
+		aI += aJ * as
 
-if aH > aE then
+if aI > aF then
+			aF = aI
 			aE = aH
-			aD = aG
 		end
 	end
 
-return aD
+return aE
 end
 
-ac.Add("token", function(ax)
-	const ay = ad.Root
-	const az = ay.Position
+ac.Add("token", function(ay)
+	ak.SyncCollectibles()
 
-const aA = math.max(ad.Humanoid.WalkSpeed, 16)
-	const aB = os.clock()
+const az = ad.Root
+	const aA = az.Position
 
-const aC= {}
+const aB = math.max(ad.Humanoid.WalkSpeed, 16)
+	const aC = os.clock()
 
-if ax.IgnoreField then
-		for aD, aE in ak do
-			av(aC, ax, aE, az, aA, aB)
+const aD= {}
+
+if ay.IgnoreField then
+		for aE, aF in al do
+			aw(aD, ay, aF, aA, aB, aC)
 		end
 	else
-		const aD = ad.FieldName
-		const aE = if aD then ak[aD] else nil
+		const aE = ad.FieldName
+		const aF = if aE then al[aE] else nil
 
-if not aE then
+if not aF then
 			return false
 		end
 
-av(aC, ax, aE, az, aA, aB)
+aw(aD, ay, aF, aA, aB, aC)
 	end
 
-const aD = ay.AssemblyLinearVelocity
-	const aE = math.sqrt(aD.X * aD.X + aD.Z * aD.Z)
-	const aF = aE > 4
-	const aG = if aF then aD.X / aE else 0
-	const aH = if aF then aD.Z / aE else 0
+const aE = az.AssemblyLinearVelocity
+	const aF = math.sqrt(aE.X * aE.X + aE.Z * aE.Z)
+	const aG = aF > 4
+	const aH = if aG then aE.X / aF else 0
+	const aI = if aG then aE.Z / aF else 0
 
-const aI = aw(aC, aG, aH, aF)
-	return if aI then ah(aI.Pos, 4, aI.Bucket, aI.Id, true) else true
+const aJ = ax(aD, aH, aI, aG)
+	if aJ then
+		const aK = ah(aJ.Pos, 2.2, aJ.Bucket, aJ.Id, true)
+		if aK then
+			ak.MarkCollected(aJ.Id)
+		end
+		return aK
+	end
+	return true
 end, true)
 
 ac.EnabledTasks.token = true
